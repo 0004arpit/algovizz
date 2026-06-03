@@ -3,31 +3,34 @@ import VisualizationControls from "../components/VisualizationControls";
 import { useVisualizationPlayer } from "../hooks/useVisualizationPlayer";
 import type { AlgorithmState } from "../types/AlgorithmState";
 
-const sampleStates: AlgorithmState<number[]>[] = [
+const sampleStates: AlgorithmState<Record<string, unknown>>[] = [
   {
-    label: "Initial state",
-    description: "Start with a simple array to visualize step progression.",
-    payload: [4, 1, 3, 5, 2],
+    step: 1,
+    title: "Initialization",
+    description: "Starting algorithm execution.",
+    data: { array: [5, 2, 8, 1, 9], cursor: 0 },
+    notes: "Algorithm initialized with sample data.",
   },
   {
-    label: "Step 1",
-    description: "Compare the first two values and move to the next pair.",
-    payload: [4, 1, 3, 5, 2],
+    step: 2,
+    title: "Process Element",
+    description: "Processing current element at index 0.",
+    data: { array: [5, 2, 8, 1, 9], cursor: 1 },
+    notes: "Comparing first element with the rest.",
   },
   {
-    label: "Step 2",
-    description: "Swap the first pair to improve order in the array.",
-    payload: [1, 4, 3, 5, 2],
+    step: 3,
+    title: "Update State",
+    description: "Updating algorithm state after processing.",
+    data: { array: [2, 5, 8, 1, 9], cursor: 2 },
+    notes: "State updated, moving to next position.",
   },
   {
-    label: "Step 3",
-    description: "Continue scanning the array while preserving previous progress.",
-    payload: [1, 3, 4, 5, 2],
-  },
-  {
-    label: "Step 4",
-    description: "Finalize the array with a completed sorted view.",
-    payload: [1, 3, 4, 5, 2],
+    step: 4,
+    title: "Finished",
+    description: "Algorithm execution completed.",
+    data: { array: [1, 2, 5, 8, 9], cursor: 5 },
+    notes: "Algorithm successfully finished all operations.",
   },
 ];
 
@@ -43,34 +46,61 @@ const VisualizerPlayground = () => {
     next,
     previous,
     reset,
+    jumpToStep,
     setSpeed,
-  } = useVisualizationPlayer(sampleStates, 700);
+  } = useVisualizationPlayer(sampleStates, 800);
 
   return (
-    <section>
+    <section className="visualizer-page">
       <h1>Visualizer Playground</h1>
-      <p>Use the playback controls to move through algorithm states.</p>
+      <p>
+        Use the playback controls below to step through the algorithm states. Click Play to
+        automatically advance through each step.
+      </p>
 
       <VisualizationControls
         isPlaying={isPlaying}
+        currentStep={currentIndex}
+        totalSteps={total}
         onPlay={play}
         onPause={pause}
         onNext={next}
         onPrevious={previous}
         onReset={reset}
+        onJumpToStep={jumpToStep}
         speed={speed}
         onSpeedChange={setSpeed}
       />
 
-      <StateExplanation state={state} position={currentIndex + 1} total={total} />
+      <StateExplanation state={state} />
 
-      <div className="visualizer-playground">
-        <div className="visualizer-array">
-          {state.payload?.map((value, index) => (
-            <div key={index} className="array-cell">
-              {value}
-            </div>
-          ))}
+      <div className="visualizer-display">
+        <div className="data-panel">
+          <h3>Current State Data</h3>
+          <div className="data-container">
+            {state.data && typeof state.data === "object" && (
+              <dl className="data-list">
+                {Object.entries(state.data).map(([key, value]) => (
+                  <div key={key} className="data-item">
+                    <dt>{key}:</dt>
+                    <dd>
+                      {Array.isArray(value) ? (
+                        <div className="data-array">
+                          {value.map((item, index) => (
+                            <span key={index} className="array-item">
+                              {String(item)}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="data-value">{String(value)}</span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
         </div>
       </div>
     </section>

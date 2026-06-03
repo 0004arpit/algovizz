@@ -2,20 +2,18 @@ import type { AlgorithmState } from "../types/AlgorithmState";
 
 type StateExplanationProps = {
   state: AlgorithmState | null;
-  position: number;
-  total: number;
 };
 
-const StateExplanation = ({ state, position, total }: StateExplanationProps) => (
+const StateExplanation = ({ state }: StateExplanationProps) => (
   <div className="state-explanation">
-    <div className="state-header">
-      <strong>Step {position}</strong>
-      <span>{total} total</span>
-    </div>
     {state ? (
       <>
-        <h2>{state.label}</h2>
-        <p>{state.description}</p>
+        <div className="explanation-header">
+          <h2>{state.title}</h2>
+          <span className="step-badge">Step {state.step}</span>
+        </div>
+        <p className="explanation-description">{state.description}</p>
+        {state.notes && <p className="explanation-notes">{state.notes}</p>}
       </>
     ) : (
       <p>No state available.</p>

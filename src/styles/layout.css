@@ -20,6 +20,25 @@
   margin: 0 auto;
 }
 
+.page-content:has(.debugger-refactored) {
+  max-width: none;
+  padding: 16px; /* Small padding so it's edge-to-edge but with a tiny gap, or 0 if desired */
+  height: calc(100vh - 64px); /* Assuming header is ~64px */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content:has(.leetcode-layout) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
 @media (max-width: 960px) {
   .app-layout {
     flex-direction: column;

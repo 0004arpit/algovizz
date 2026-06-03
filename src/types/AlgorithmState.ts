@@ -1,6 +1,7 @@
 export interface AlgorithmState<T = unknown> {
-  label: string;
+  step: number;
+  title: string;
   description: string;
-  payload?: T;
-  metadata?: Record<string, string>;
+  data?: T;
+  notes?: string;
 }

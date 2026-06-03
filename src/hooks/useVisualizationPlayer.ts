@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import type { AlgorithmState } from "../types/AlgorithmState";
 
 export interface VisualizationPlayerResult<T = unknown> {
@@ -12,6 +12,7 @@ export interface VisualizationPlayerResult<T = unknown> {
   next: () => void;
   previous: () => void;
   reset: () => void;
+  jumpToStep: (index: number) => void;
   setSpeed: (value: number) => void;
 }
 
@@ -27,45 +28,69 @@ export const useVisualizationPlayer = <T = unknown>(
   const [speed, setSpeedState] = useState(initialSpeed);
 
   const total = states.length;
+  
+  // Reset currentIndex if total changes to prevent out of bounds
+  useEffect(() => {
+    setCurrentIndex(prev => Math.min(prev, Math.max(0, total - 1)));
+  }, [total]);
+
   const state = useMemo(
-    () => states[currentIndex] || states[0],
-    [currentIndex, states]
+    () => states[clamp(currentIndex, 0, total - 1)] || states[0],
+    [currentIndex, states, total]
   );
 
   useEffect(() => {
-    if (!isPlaying || total === 0) {
-      return;
+    let interval: number;
+
+    if (isPlaying && total > 0) {
+      interval = window.setInterval(() => {
+        setCurrentIndex((index) => {
+          if (index >= total - 1) {
+            setIsPlaying(false);
+            return index;
+          }
+          return index + 1;
+        });
+      }, speed);
     }
 
-    const timer = window.setTimeout(() => {
-      setCurrentIndex((index) => {
-        if (index >= total - 1) {
-          setIsPlaying(false);
-          return index;
-        }
-        return index + 1;
-      });
-    }, speed);
-
-    return () => window.clearTimeout(timer);
+    return () => {
+      if (interval) {
+        window.clearInterval(interval);
+      }
+    };
   }, [isPlaying, speed, total]);
 
   const play = () => {
-    if (total > 0) {
+    if (total > 0 && currentIndex < total - 1) {
+      setIsPlaying(true);
+    } else if (currentIndex >= total - 1) {
+      // If finished, restart and play
+      setCurrentIndex(0);
       setIsPlaying(true);
     }
   };
 
   const pause = () => setIsPlaying(false);
 
-  const next = () =>
+  const next = () => {
+    setIsPlaying(false);
     setCurrentIndex((index) => Math.min(index + 1, total - 1));
+  };
 
-  const previous = () => setCurrentIndex((index) => Math.max(index - 1, 0));
+  const previous = () => {
+    setIsPlaying(false);
+    setCurrentIndex((index) => Math.max(index - 1, 0));
+  };
 
   const reset = () => {
     setIsPlaying(false);
     setCurrentIndex(0);
+  };
+
+  const jumpToStep = (index: number) => {
+    const validIndex = clamp(index, 0, total - 1);
+    setCurrentIndex(validIndex);
   };
 
   const setSpeed = (value: number) => {
@@ -83,6 +108,7 @@ export const useVisualizationPlayer = <T = unknown>(
     next,
     previous,
     reset,
+    jumpToStep,
     setSpeed,
   };
 };
