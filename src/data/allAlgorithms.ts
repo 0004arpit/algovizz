@@ -23,6 +23,15 @@ import { tarjanData } from "./algorithms/graphs/tarjan";
 import { dagTraversalData } from "./algorithms/graphs/dagTraversal";
 import { AlgorithmModuleData } from "../types/AlgorithmModule";
 
+import { kmpData } from './algorithms/strings/kmp';
+import { zAlgorithmData } from './algorithms/strings/zAlgorithm';
+import { rabinKarpData } from './algorithms/strings/rabinKarp';
+import { rollingHashData } from './algorithms/strings/rollingHash';
+import { trieData } from './algorithms/strings/trie';
+import { manacherData } from './algorithms/strings/manacher';
+import { boothData } from './algorithms/strings/booth';
+import { huffmanData } from './algorithms/strings/huffman';
+
 export const allAlgorithms: AlgorithmModuleData[] = [
   bubbleSortData,
   selectionSortData,
@@ -46,5 +55,15 @@ export const allAlgorithms: AlgorithmModuleData[] = [
   dsuConnectedComponentsData,
   kosarajuData,
   tarjanData,
-  dagTraversalData
+  dagTraversalData,
+  
+  // Strings
+  kmpData,
+  zAlgorithmData,
+  rabinKarpData,
+  rollingHashData,
+  trieData,
+  manacherData,
+  boothData,
+  huffmanData
 ];

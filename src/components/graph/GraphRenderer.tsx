@@ -51,6 +51,12 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
             <text className="lc-graph-edge-weight">{edge.weight}</text>
           </g>
         )}
+        {edge.label !== undefined && (
+          <g transform={`translate(${midX}, ${midY})`}>
+            <rect x="-10" y="-10" width="20" height="20" fill="#1e1e1e" rx="4" />
+            <text className="lc-graph-edge-weight" fill="#9cdcfe">{edge.label}</text>
+          </g>
+        )}
       </g>
     );
   };

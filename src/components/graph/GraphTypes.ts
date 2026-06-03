@@ -16,6 +16,7 @@ export interface GraphEdge {
   source: string; // Source Node ID
   target: string; // Target Node ID
   weight?: number;
+  label?: string; // Optional string label for the edge
   isDirected: boolean;
   state: EdgeState;
 }

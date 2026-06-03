@@ -5,6 +5,7 @@ export interface CodeLineExplanation {
   purpose: string;
   variables: string[];
   memoryEffect: string;
+  timeComplexity?: string;
 }
 
 export interface DryRunStep {

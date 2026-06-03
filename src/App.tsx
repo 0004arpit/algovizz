@@ -62,6 +62,23 @@ import { tarjanData } from "./data/algorithms/graphs/tarjan";
 import { DAGTraversal } from "./pages/graphs/DAGTraversal";
 import { dagTraversalData } from "./data/algorithms/graphs/dagTraversal";
 
+import { KMP } from "./pages/strings/KMP";
+import { kmpData } from "./data/algorithms/strings/kmp";
+import { ZAlgorithm } from "./pages/strings/ZAlgorithm";
+import { zAlgorithmData } from "./data/algorithms/strings/zAlgorithm";
+import { RabinKarp } from "./pages/strings/RabinKarp";
+import { rabinKarpData } from "./data/algorithms/strings/rabinKarp";
+import { RollingHash } from "./pages/strings/RollingHash";
+import { rollingHashData } from "./data/algorithms/strings/rollingHash";
+import { TrieAlgorithm } from "./pages/strings/TrieAlgorithm";
+import { trieData } from "./data/algorithms/strings/trie";
+import { Manacher } from "./pages/strings/Manacher";
+import { manacherData } from "./data/algorithms/strings/manacher";
+import { Booth } from "./pages/strings/Booth";
+import { boothData } from "./data/algorithms/strings/booth";
+import { HuffmanCoding } from "./pages/strings/HuffmanCoding";
+import { huffmanData } from "./data/algorithms/strings/huffman";
+
 const App = () => (
   <Routes>
     <Route path="/" element={<AppLayout />}>
@@ -287,6 +304,80 @@ const App = () => (
         <Route path="code" element={<AlgorithmCodeExplanation />} />
         <Route path="visualizer" element={<DAGTraversal />} />
       </Route>
+
+      {/* Educational Module Routes for String Algorithms */}
+      <Route path="strings/kmp" element={<AlgorithmPageLayout data={kmpData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<KMP />} />
+      </Route>
+
+      <Route path="strings/z-algorithm" element={<AlgorithmPageLayout data={zAlgorithmData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<ZAlgorithm />} />
+      </Route>
+
+      <Route path="strings/rabin-karp" element={<AlgorithmPageLayout data={rabinKarpData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<RabinKarp />} />
+      </Route>
+
+      <Route path="strings/rolling-hash" element={<AlgorithmPageLayout data={rollingHashData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<RollingHash />} />
+      </Route>
+
+      <Route path="strings/trie" element={<AlgorithmPageLayout data={trieData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<TrieAlgorithm />} />
+      </Route>
+
+      <Route path="strings/manacher" element={<AlgorithmPageLayout data={manacherData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Manacher />} />
+      </Route>
+
+      <Route path="strings/booth" element={<AlgorithmPageLayout data={boothData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Booth />} />
+      </Route>
+
+      <Route path="strings/huffman" element={<AlgorithmPageLayout data={huffmanData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<HuffmanCoding />} />
+      </Route>
+
 
       <Route path="sorting" element={<Sorting />} />
       <Route path="graphs" element={<Graphs />} />
