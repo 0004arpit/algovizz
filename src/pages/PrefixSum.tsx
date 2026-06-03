@@ -310,8 +310,19 @@ const PrefixSum = () => {
 
   return (
     <div className="leetcode-layout">
-      {/* Left Panel - Code */}
+      {/* Left Panel - Code & Explanation */}
       <div className="lc-panel" style={{ width: `${leftWidth}%`, flexShrink: 0 }}>
+        {/* Fixed Explanation Panel */}
+        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid #3c3c3c' }}>
+          <div className="lc-explanation-title">Current Step: {state.title || '\u00A0'}</div>
+          <div className="lc-explanation-text">
+            <div style={{ color: '#9cdcfe', marginBottom: '4px' }}>Expression:</div>
+            <div style={{ paddingLeft: '8px', minHeight: '20px' }}>{stateData?.expression || '\u00A0'}</div>
+            <div style={{ color: '#9cdcfe', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
+            <div style={{ color: '#b5cea8', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
+          </div>
+        </div>
+
         <div className="lc-panel-header">PrefixSum.cpp</div>
         <div className="lc-panel-content lc-code-editor" ref={codePanelRef}>
           {codeLines.map((line, idx) => (
@@ -421,19 +432,6 @@ const PrefixSum = () => {
 
             </div>
           </div>
-
-          {/* Explanation Panel */}
-          {stateData?.expression && (
-            <div className="lc-explanation-panel">
-              <div className="lc-explanation-title">Current Step: {state.title}</div>
-              <div className="lc-explanation-text">
-                <div style={{ color: '#9cdcfe', marginBottom: '4px' }}>Expression:</div>
-                <div style={{ paddingLeft: '8px' }}>{stateData.expression}</div>
-                <div style={{ color: '#9cdcfe', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
-                <div style={{ color: '#b5cea8', paddingLeft: '8px' }}>{stateData.calculation}</div>
-              </div>
-            </div>
-          )}
 
           <div className="lc-playback-bar">
             <div className="lc-timeline-container">

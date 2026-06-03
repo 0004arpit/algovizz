@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import Home from "./pages/Home";
 import Arrays from "./pages/Arrays";
@@ -9,12 +9,30 @@ import Strings from "./pages/Strings";
 import DynamicProgramming from "./pages/DynamicProgramming";
 import VisualizerPlayground from "./pages/VisualizerPlayground";
 
+// Educational Module Components
+import AlgorithmPageLayout from "./components/algorithm/AlgorithmPageLayout";
+import AlgorithmOverview from "./components/algorithm/AlgorithmOverview";
+import AlgorithmTheory from "./components/algorithm/AlgorithmTheory";
+import AlgorithmDryRun from "./components/algorithm/AlgorithmDryRun";
+import AlgorithmCodeExplanation from "./components/algorithm/AlgorithmCodeExplanation";
+import { prefixSumData } from "./data/algorithms/prefixSum";
+
 const App = () => (
   <Routes>
     <Route path="/" element={<AppLayout />}>
       <Route index element={<Home />} />
       <Route path="arrays" element={<Arrays />} />
-      <Route path="arrays/prefix-sum" element={<PrefixSum />} />
+      
+      {/* Educational Module Route for Prefix Sum */}
+      <Route path="arrays/prefix-sum" element={<AlgorithmPageLayout data={prefixSumData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<PrefixSum />} />
+      </Route>
+
       <Route path="sorting" element={<Sorting />} />
       <Route path="graphs" element={<Graphs />} />
       <Route path="strings" element={<Strings />} />

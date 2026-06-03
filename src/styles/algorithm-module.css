@@ -1,0 +1,420 @@
+/* Educational Algorithm Module Styles */
+
+.algo-module-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: var(--background, #0f172a); /* Use theme bg if available */
+  color: #f1f5f9;
+  overflow: hidden;
+}
+
+/* Header & Nav */
+.algo-module-header {
+  padding: 24px 32px 0 32px;
+  background: rgba(30, 41, 59, 0.5);
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.algo-module-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.algo-category {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.algo-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.algo-module-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.algo-nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding-bottom: 12px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.algo-nav-link:hover {
+  color: #e2e8f0;
+}
+
+.algo-nav-link.active {
+  color: #6366f1;
+  border-bottom-color: #6366f1;
+}
+
+/* Content Area */
+.algo-module-content {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  /* When visualizer is active, it needs 100% height and hidden overflow */
+}
+
+.algo-module-content:has(.leetcode-layout) {
+  overflow: hidden;
+}
+
+/* Generic Section Styles (Overview, Theory, Dry Run) */
+.algo-section-container {
+  padding: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.algo-section-container h2 {
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #f8fafc;
+}
+
+.algo-card {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.algo-card h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #e2e8f0;
+  font-size: 1.25rem;
+}
+
+.algo-card p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.algo-card ul {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.algo-card li {
+  margin-bottom: 8px;
+}
+
+.algo-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.highlight-card {
+  background: rgba(99, 102, 241, 0.05);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* Specifics for Overview Example */
+.example-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.example-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.example-label {
+  font-weight: 600;
+  color: #94a3b8;
+  width: 100px;
+}
+
+.example-value {
+  background: rgba(15, 23, 42, 0.6);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 1.1rem;
+  color: #a78bfa;
+}
+
+.example-explanation h4 {
+  margin: 0 0 8px 0;
+  color: #cbd5e1;
+}
+
+.example-explanation pre {
+  margin: 0;
+  color: #94a3b8;
+  font-family: Consolas, monospace;
+  background: rgba(15, 23, 42, 0.4);
+  padding: 12px;
+  border-radius: 6px;
+}
+
+/* Theory Specifics */
+.math-formula {
+  background: #1e1e1e;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: Consolas, "Courier New", monospace;
+  color: #569cd6;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.ascii-diagram {
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 8px;
+  color: #cecece;
+  font-family: Consolas, monospace;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Dry Run Specifics */
+.dry-run-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-left: 2px solid rgba(99, 102, 241, 0.3);
+  padding-left: 24px;
+  margin-left: 12px;
+}
+
+.dry-run-step {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+}
+
+.dry-run-step::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #6366f1;
+  border: 4px solid var(--background, #0f172a);
+}
+
+.dry-run-step-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dry-run-step-header h3 {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.step-badge {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.dry-run-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail-label {
+  color: #94a3b8;
+  font-weight: 600;
+  width: 90px;
+}
+
+.detail-row code {
+  background: #1e1e1e;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: Consolas, monospace;
+}
+
+.detail-formula { color: #9cdcfe; }
+.detail-calc { color: #b5cea8; }
+.detail-state { color: #c586c0; font-weight: bold; }
+
+/* Code Explanation Specifics */
+.code-explanation-container {
+  max-width: 1200px;
+}
+
+.code-split-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.code-pane {
+  background: #1e1e1e;
+  border-radius: 12px;
+  border: 1px solid #3c3c3c;
+  overflow: hidden;
+}
+
+.interactive-code {
+  margin: 0;
+  padding: 16px 0;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.code-line-interactive {
+  display: flex;
+  padding: 2px 16px;
+  border-left: 3px solid transparent;
+  transition: background 0.2s;
+  cursor: default;
+}
+
+.code-line-interactive.clickable {
+  cursor: pointer;
+}
+
+.code-line-interactive.clickable:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.code-line-interactive.selected {
+  background: rgba(0, 122, 204, 0.2);
+  border-left-color: #007acc;
+}
+
+.code-line-interactive .line-number {
+  color: #858585;
+  width: 30px;
+  text-align: right;
+  margin-right: 16px;
+  user-select: none;
+}
+
+.code-line-interactive .line-content {
+  color: #d4d4d4;
+  white-space: pre;
+}
+
+.explanation-pane {
+  position: sticky;
+  top: 24px;
+}
+
+.explanation-details {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.explanation-details h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #f8fafc;
+}
+
+.selected-code-snippet {
+  display: block;
+  background: #1e1e1e;
+  padding: 12px;
+  border-radius: 6px;
+  color: #9cdcfe;
+  font-family: Consolas, monospace;
+  margin-bottom: 24px;
+  border-left: 3px solid #007acc;
+}
+
+.explanation-prop {
+  margin-bottom: 20px;
+}
+
+.explanation-prop h4 {
+  margin: 0 0 8px 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.explanation-prop p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.explanation-prop ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #cbd5e1;
+}
+
+.explanation-prop.highlight p {
+  color: #fbbf24;
+}
+
+.empty-explanation {
+  background: rgba(30, 41, 59, 0.3);
+  border: 1px dashed rgba(71, 85, 105, 0.3);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* Fix App Layout for Full Width */
+.page-content:has(.algo-module-container) {
+  max-width: none;
+  padding: 0;
+  height: calc(100vh - 64px); /* ensure it fits */
+}
