@@ -11,7 +11,7 @@ const AlgorithmCodeExplanation: React.FC = () => {
     return codeExplanation.lines.find(l => l.line === lineNumber);
   };
 
-  const codeLines = codeExplanation.code.split('\n');
+  const codeLines = codeExplanation.code.trim().split('\n');
 
   return (
     <div className="algo-section-container code-explanation-container">

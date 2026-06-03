@@ -8,6 +8,7 @@ const links = [
   { to: "/graphs", label: "Graphs", icon: "🌐" },
   { to: "/strings", label: "Strings", icon: "🔤" },
   { to: "/dynamic-programming", label: "Dynamic Programming", icon: "🧠" },
+  { to: "/trees", label: "Trees", icon: "🌳" },
   { to: "/visualizer-playground", label: "Visualizer Playground", icon: "🎛️" },
 ];
 

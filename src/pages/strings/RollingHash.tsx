@@ -62,8 +62,11 @@ export const RollingHash: React.FC = () => {
           textChars[vars.incoming].state = 'match'; // green for incoming
       }
 
+      const patternChars = config.pattern ? config.pattern.split('').map((c, i) => ({ char: c, state: 'default' as const, index: i })) : undefined;
+
       steps.push({
         text: JSON.parse(JSON.stringify(textChars)),
+        pattern: patternChars,
         hashInfo: {
             currentHash: vars?.hash ?? '-',
             targetHash: targetHashStr,
@@ -147,6 +150,7 @@ export const RollingHash: React.FC = () => {
   useEffect(() => {
     generateSteps({
       text: 'MISSISSIPPI',
+      pattern: 'ISS',
       isCustom: false
     });
   }, []);

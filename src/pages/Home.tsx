@@ -5,6 +5,7 @@ const cards = [
   { title: "Arrays", description: "Visualize array operations and traversal techniques.", to: "/arrays", icon: "🧩" },
   { title: "Sorting", description: "Watch sorting algorithms organize data step by step.", to: "/sorting", icon: "🔃" },
   { title: "Graphs", description: "Explore graph traversal and path-finding visualizations.", to: "/graphs", icon: "🌐" },
+  { title: "Trees", description: "Explore tree data structures and their core traversal patterns.", to: "/trees", icon: "🌳" },
   { title: "Strings", description: "Learn string matching and transformation visually.", to: "/strings", icon: "🔤" },
   { title: "Dynamic Programming", description: "Step through DP algorithms and state transitions.", to: "/dynamic-programming", icon: "🧠" },
 ];

@@ -76,13 +76,14 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({
       style={{ width: '100%', height: '100%', minHeight: '300px' }}
     >
       <defs>
-        {['default', 'active', 'relaxed', 'rejected', 'mst', 'back'].map(state => {
+        {['default', 'active', 'relaxed', 'rejected', 'mst', 'back', 'thread'].map(state => {
           let color = '#3c3c3c';
           if (state === 'active') color = '#dcdcaa';
           if (state === 'relaxed') color = '#4ec9b0';
           if (state === 'rejected') color = '#858585';
           if (state === 'mst') color = '#d7ba7d';
           if (state === 'back') color = '#f14c4c';
+          if (state === 'thread') color = '#c586c0';
 
           return (
             <marker

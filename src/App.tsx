@@ -7,6 +7,7 @@ import MooreVoting from "./pages/MooreVoting";
 import Kadane from "./pages/Kadane";
 import Sorting from "./pages/Sorting";
 import Graphs from "./pages/Graphs";
+import Trees from "./pages/Trees";
 import Strings from "./pages/Strings";
 import DynamicProgramming from "./pages/DynamicProgramming";
 import VisualizerPlayground from "./pages/VisualizerPlayground";
@@ -78,6 +79,41 @@ import { Booth } from "./pages/strings/Booth";
 import { boothData } from "./data/algorithms/strings/booth";
 import { HuffmanCoding } from "./pages/strings/HuffmanCoding";
 import { huffmanData } from "./data/algorithms/strings/huffman";
+
+import { IntroDP } from "./pages/dp/IntroDP";
+import { introDPData } from "./data/algorithms/dp/introDP";
+import { DP1D } from "./pages/dp/DP1D";
+import { dp1DData } from "./data/algorithms/dp/dp1D";
+import { DP2D } from "./pages/dp/DP2D";
+import { dp2DData } from "./data/algorithms/dp/dp2D";
+import { GridDP } from "./pages/dp/GridDP";
+import { gridDPData } from "./data/algorithms/dp/gridDP";
+import { StringDP } from "./pages/dp/StringDP";
+import { stringDPData } from "./data/algorithms/dp/stringDP";
+import { SubsequenceDP } from "./pages/dp/SubsequenceDP";
+import { subsequenceDPData } from "./data/algorithms/dp/subsequenceDP";
+import { KnapsackDP } from "./pages/dp/KnapsackDP";
+import { knapsackDPData } from "./data/algorithms/dp/knapsackDP";
+import { IntervalDP } from "./pages/dp/IntervalDP";
+import { intervalDPData } from "./data/algorithms/dp/intervalDP";
+import { TreeDP } from "./pages/dp/TreeDP";
+import { treeDPData } from "./data/algorithms/dp/treeDP";
+import { DigitDP } from "./pages/dp/DigitDP";
+import { digitDPData } from "./data/algorithms/dp/digitDP";
+import { BitmaskDP } from "./pages/dp/BitmaskDP";
+import { bitmaskDPData } from "./data/algorithms/dp/bitmaskDP";
+
+// Trees
+import { TreeDFS } from "./pages/trees/TreeDFS";
+import { treeDFSData } from "./data/algorithms/trees/dfs";
+import { TreeBFS } from "./pages/trees/TreeBFS";
+import { treeBFSData } from "./data/algorithms/trees/bfs";
+import { BST } from "./pages/trees/BST";
+import { bstData } from "./data/algorithms/trees/bst";
+import { LCA } from "./pages/trees/LCA";
+import { lcaData } from "./data/algorithms/trees/lca";
+import { Morris } from "./pages/trees/Morris";
+import { morrisData } from "./data/algorithms/trees/morris";
 
 const App = () => (
   <Routes>
@@ -378,9 +414,157 @@ const App = () => (
         <Route path="visualizer" element={<HuffmanCoding />} />
       </Route>
 
+      {/* Educational Module Routes for Dynamic Programming Algorithms */}
+      <Route path="dynamic-programming/intro-dp" element={<AlgorithmPageLayout data={introDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<IntroDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/1d-dp" element={<AlgorithmPageLayout data={dp1DData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DP1D />} />
+      </Route>
+
+      <Route path="dynamic-programming/2d-dp" element={<AlgorithmPageLayout data={dp2DData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DP2D />} />
+      </Route>
+
+      <Route path="dynamic-programming/grid-dp" element={<AlgorithmPageLayout data={gridDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<GridDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/string-dp" element={<AlgorithmPageLayout data={stringDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<StringDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/subsequence-dp" element={<AlgorithmPageLayout data={subsequenceDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<SubsequenceDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/knapsack-dp" element={<AlgorithmPageLayout data={knapsackDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<KnapsackDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/interval-dp" element={<AlgorithmPageLayout data={intervalDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<IntervalDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/tree-dp" element={<AlgorithmPageLayout data={treeDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<TreeDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/digit-dp" element={<AlgorithmPageLayout data={digitDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DigitDP />} />
+      </Route>
+
+      <Route path="dynamic-programming/bitmask-dp" element={<AlgorithmPageLayout data={bitmaskDPData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<BitmaskDP />} />
+      </Route>
+
+      {/* Trees Category */}
+      <Route path="trees/dfs" element={<AlgorithmPageLayout data={treeDFSData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<TreeDFS />} />
+      </Route>
+
+      <Route path="trees/bfs" element={<AlgorithmPageLayout data={treeBFSData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<TreeBFS />} />
+      </Route>
+
+      <Route path="trees/bst" element={<AlgorithmPageLayout data={bstData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<BST />} />
+      </Route>
+
+      <Route path="trees/lca" element={<AlgorithmPageLayout data={lcaData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<LCA />} />
+      </Route>
+
+      <Route path="trees/morris" element={<AlgorithmPageLayout data={morrisData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Morris />} />
+      </Route>
+
+
 
       <Route path="sorting" element={<Sorting />} />
       <Route path="graphs" element={<Graphs />} />
+      <Route path="trees" element={<Trees />} />
       <Route path="strings" element={<Strings />} />
       <Route path="dynamic-programming" element={<DynamicProgramming />} />
       <Route path="visualizer-playground" element={<VisualizerPlayground />} />

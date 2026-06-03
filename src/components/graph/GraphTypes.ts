@@ -1,5 +1,5 @@
 export type NodeState = 'default' | 'current' | 'visited' | 'processing' | 'completed' | 'error' | 'queued' | 'backtracking';
-export type EdgeState = 'default' | 'active' | 'relaxed' | 'rejected' | 'mst' | 'back';
+export type EdgeState = 'default' | 'active' | 'relaxed' | 'rejected' | 'mst' | 'back' | 'thread';
 
 export interface GraphNode {
   id: string;
