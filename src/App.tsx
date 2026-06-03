@@ -10,7 +10,6 @@ import Graphs from "./pages/Graphs";
 import Trees from "./pages/Trees";
 import Strings from "./pages/Strings";
 import DynamicProgramming from "./pages/DynamicProgramming";
-import VisualizerPlayground from "./pages/VisualizerPlayground";
 
 // Educational Module Components
 import AlgorithmPageLayout from "./components/algorithm/AlgorithmPageLayout";
@@ -115,8 +114,13 @@ import { lcaData } from "./data/algorithms/trees/lca";
 import { Morris } from "./pages/trees/Morris";
 import { morrisData } from "./data/algorithms/trees/morris";
 
+import IDEPage from "./pages/IDEPage";
+
 const App = () => (
   <Routes>
+    {/* Dedicated IDE Page without main layout */}
+    <Route path="/ide" element={<IDEPage />} />
+
     <Route path="/" element={<AppLayout />}>
       <Route index element={<Home />} />
       <Route path="arrays" element={<Arrays />} />
@@ -567,7 +571,6 @@ const App = () => (
       <Route path="trees" element={<Trees />} />
       <Route path="strings" element={<Strings />} />
       <Route path="dynamic-programming" element={<DynamicProgramming />} />
-      <Route path="visualizer-playground" element={<VisualizerPlayground />} />
       <Route path="*" element={<Home />} />
     </Route>
   </Routes>

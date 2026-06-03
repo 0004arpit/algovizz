@@ -1,70 +1,53 @@
-import { useEffect, useState, useMemo } from "react";
-import { useLocation } from "react-router-dom";
-import { allAlgorithms } from "../data/allAlgorithms";
+import { NavLink, Link } from "react-router-dom";
 import "../styles/header.css";
 
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/arrays", label: "Arrays" },
+  { to: "/sorting", label: "Sorting" },
+  { to: "/graphs", label: "Graphs" },
+  { to: "/trees", label: "Trees" },
+  { to: "/strings", label: "Strings" },
+  { to: "/dynamic-programming", label: "DP" },
+];
+
 const Header = () => {
-  const [darkMode, setDarkMode] = useState(true);
-  const location = useLocation();
-
-  useEffect(() => {
-    const saved = localStorage.getItem("darkMode");
-    if (saved !== null) {
-      const isDark = saved === "true";
-      setDarkMode(isDark);
-      document.documentElement.classList.toggle("dark", isDark);
-    } else {
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem("darkMode", String(darkMode));
-  }, [darkMode]);
-
-  const currentAlgo = useMemo(() => {
-    return allAlgorithms.find(algo => location.pathname.includes(algo.id));
-  }, [location.pathname]);
-
   return (
-    <header className={`header ${currentAlgo ? "compact" : ""}`}>
+    <header className="header">
       <div className="header-left">
-        {currentAlgo ? (
-          <>
-            <h1>{currentAlgo.title} Visualizer</h1>
-            {currentAlgo.complexities ? (
-              <p>
-                Time Complexity: {currentAlgo.complexities.time} | Space Complexity: {currentAlgo.complexities.space}
-              </p>
-            ) : null}
-          </>
-        ) : (
-          <>
-            <h1>Algorithm Visualizer</h1>
-            <p>Interactive learning through visualization</p>
-          </>
-        )}
+        <Link to="/" style={{ textDecoration: 'none' }}>
+          <h1 className="header-logo">
+            <span className="logo-brace">{"<"}</span>
+            <span className="logo-text">ALGO_VIZZ</span>
+            <span className="logo-brace">{"/>"}</span>
+          </h1>
+        </Link>
       </div>
-
+      <nav className="header-nav">
+        <ul className="header-list">
+          {links.map((link) => (
+            <li key={link.to}>
+              <NavLink
+                to={link.to}
+                className={({ isActive }) =>
+                  isActive ? "header-link active" : "header-link"
+                }
+                end={link.to === "/"}
+              >
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="header-right">
-        {!currentAlgo && (
-          <div className="search-wrapper">
-            <input
-              type="search"
-              placeholder="Search algorithms..."
-              aria-label="Search algorithms"
-            />
-          </div>
-        )}
-        <button
-          type="button"
-          className="dark-toggle"
-          onClick={() => setDarkMode((state) => !state)}
-          title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-        >
-          {darkMode ? "🌙" : "☀️"}
-        </button>
+        <Link to="/ide" className="ide-toggle-btn" title="Open IDE Practice">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span className="ide-btn-text">Code</span>
+        </Link>
       </div>
     </header>
   );

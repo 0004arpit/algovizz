@@ -86,7 +86,7 @@
 /* Generic Section Styles (Overview, Theory, Dry Run) */
 .algo-section-container {
   padding: 32px;
-  max-width: 1000px;
+  max-width: none;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -98,43 +98,6 @@
   margin-top: 0;
   margin-bottom: 8px;
   color: #f8fafc;
-}
-
-.algo-card {
-  background: rgba(30, 41, 59, 0.4);
-  border: 1px solid rgba(71, 85, 105, 0.2);
-  border-radius: 12px;
-  padding: 24px;
-}
-
-.algo-card h3 {
-  margin-top: 0;
-  margin-bottom: 16px;
-  color: #e2e8f0;
-  font-size: 1.25rem;
-}
-
-.algo-card p {
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.algo-card ul {
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin: 0;
-  padding-left: 20px;
-}
-
-.algo-card li {
-  margin-bottom: 8px;
-}
-
-.algo-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
 }
 
 .highlight-card {
@@ -289,7 +252,7 @@
 
 /* Code Explanation Specifics */
 .code-explanation-container {
-  max-width: 1200px;
+  max-width: none;
 }
 
 .code-split-view {

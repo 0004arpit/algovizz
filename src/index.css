@@ -11,20 +11,26 @@ body,
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f3f4f6;
-  color: #111827;
+  background: var(--background);
+  color: var(--text);
 }
 
 .app-layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
+  display: flex;
   min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
 }
 
 .sidebar {
-  background: #111827;
-  color: #f9fafb;
+  background: var(--sidebar);
+  color: var(--text);
   padding: 24px;
+  width: 280px;
+  flex-shrink: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
 }
 
 .sidebar h2 {
@@ -32,7 +38,7 @@ body {
   font-size: 1rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: var(--text-muted);
 }
 
 .sidebar ul {
@@ -43,19 +49,24 @@ body {
 
 .sidebar-link {
   display: block;
-  color: #d1d5db;
+  color: var(--text-muted);
   text-decoration: none;
   padding: 10px 0;
 }
 
 .sidebar-link.active,
 .sidebar-link:hover {
-  color: #f9fafb;
+  color: var(--text);
 }
 
 .content-area {
-  background: #f8fafc;
+  background: var(--background);
   min-height: 100vh;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
@@ -63,8 +74,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .header h1 {
@@ -74,10 +85,11 @@ body {
 
 .header input {
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 8px;
   width: 220px;
-  background: #f9fafb;
+  background: var(--background);
+  color: var(--text);
 }
 
 .page-content {
@@ -85,7 +97,7 @@ body {
 }
 
 .page-content section {
-  max-width: 760px;
+  max-width: none;
 }
 
 .page-content h1 {
@@ -96,7 +108,7 @@ body {
 .page-content p {
   margin-top: 12px;
   line-height: 1.7;
-  color: #4b5563;
+  color: var(--text-muted);
 }
 
 .visualization-controls {
@@ -104,10 +116,10 @@ body {
   gap: 18px;
   margin: 28px 0;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow);
 }
 
 .step-indicator {
@@ -331,49 +343,19 @@ body {
 }
 
 .category-page {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 28px;
+  padding: 24px;
+  width: 100%;
 }
 
 .algorithms-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 20px;
 }
 
-.algo-card {
-  display: block;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.algo-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-  border-color: #3b82f6;
-}
-
-.algo-icon {
-  font-size: 2.5rem;
-  margin-bottom: 12px;
-}
-
-.algo-card h3 {
-  margin: 0 0 12px;
-  font-size: 1.1rem;
-  color: #111827;
-}
-
-.algo-card p {
-  margin: 0;
-  color: #64748b;
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
 
 .algorithm-info {
   margin: 20px 0;
@@ -420,7 +402,7 @@ body {
 
 .input-group label {
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
 }
 
 .input-controls {
@@ -433,25 +415,25 @@ body {
   flex: 1;
   min-width: 200px;
   padding: 12px 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #ffffff;
-  color: #111827;
+  background: var(--surface);
+  color: var(--text);
   font-size: 1rem;
 }
 
 .array-input:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 .btn-generate,
 .btn-random {
   padding: 12px 20px;
-  border: 1px solid #3b82f6;
+  border: 1px solid var(--primary);
   border-radius: 12px;
-  background: #3b82f6;
+  background: var(--primary);
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
@@ -460,14 +442,16 @@ body {
 
 .btn-generate:hover,
 .btn-random:hover {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
   transform: translateY(-1px);
 }
 
 .visualizer-page {
   display: grid;
   gap: 28px;
+  padding: 24px;
+  width: 100%;
 }
 
 .array-visualization {
@@ -535,6 +519,12 @@ body {
   font-style: italic;
 }
 
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .state-info {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -572,5 +562,72 @@ body {
   border-radius: 12px;
   color: #991b1b;
   text-align: center;
+}
+
+.algo-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--bg-tertiary);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  min-height: 160px;
+}
+
+.algo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  background: #253347;
+}
+
+.algo-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.algo-card h3 {
+  margin: 0 0 20px 0;
+  padding: 10px 16px;
+  background: var(--primary-dark);
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: inline-block;
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.algo-complexity-tags {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.complexity-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--text-primary);
+}
+
+.complexity-label {
+  font-weight: 700;
+  color: var(--primary-light);
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
 }
 

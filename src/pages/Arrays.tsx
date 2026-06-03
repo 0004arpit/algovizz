@@ -5,39 +5,52 @@ const algorithms = [
     title: "Prefix Sum",
     description: "Visualize cumulative sum calculation across array elements.",
     to: "/arrays/prefix-sum",
-    icon: "📊",
+    timeComplexity: "O(N)",
+    spaceComplexity: "O(N)",
   },
   {
     title: "Moore Voting Algorithm",
     description: "Find the majority element in an array using constant space.",
     to: "/arrays/moore-voting",
-    icon: "🗳️",
+    timeComplexity: "O(N)",
+    spaceComplexity: "O(1)",
   },
   {
     title: "Kadane's Algorithm",
     description: "Find the maximum subarray sum in O(n) time.",
     to: "/arrays/kadanes-algorithm",
-    icon: "📈",
+    timeComplexity: "O(N)",
+    spaceComplexity: "O(1)",
   },
   {
     title: "Sweep Line",
     description: "Find the maximum number of overlapping intervals using an event-based approach.",
     to: "/arrays/sweep-line",
-    icon: "📅",
+    timeComplexity: "O(N log N)",
+    spaceComplexity: "O(N)",
   },
 ];
 
 const Arrays = () => (
   <section className="category-page">
     <h1>Arrays</h1>
-    <p>Explore array-based problems and visualizations for common array algorithms.</p>
+    
 
     <div className="algorithms-grid">
       {algorithms.map((algo) => (
         <Link key={algo.to} to={algo.to} className="algo-card">
-          <div className="algo-icon">{algo.icon}</div>
-          <h3>{algo.title}</h3>
-          <p>{algo.description}</p>
+          <div className="algo-card-content">
+            <h3>{algo.title}</h3>
+            
+            <div className="algo-complexity-tags">
+              <span className="complexity-tag">
+                <span className="complexity-label">Time:</span> {algo.timeComplexity}
+              </span>
+              <span className="complexity-tag">
+                <span className="complexity-label">Space:</span> {algo.spaceComplexity}
+              </span>
+            </div>
+          </div>
         </Link>
       ))}
     </div>

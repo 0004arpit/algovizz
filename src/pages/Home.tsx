@@ -1,50 +1,41 @@
 import { Link } from "react-router-dom";
 import "../styles/home.css";
 
-const cards = [
-  { title: "Arrays", description: "Visualize array operations and traversal techniques.", to: "/arrays", icon: "🧩" },
-  { title: "Sorting", description: "Watch sorting algorithms organize data step by step.", to: "/sorting", icon: "🔃" },
-  { title: "Graphs", description: "Explore graph traversal and path-finding visualizations.", to: "/graphs", icon: "🌐" },
-  { title: "Trees", description: "Explore tree data structures and their core traversal patterns.", to: "/trees", icon: "🌳" },
-  { title: "Strings", description: "Learn string matching and transformation visually.", to: "/strings", icon: "🔤" },
-  { title: "Dynamic Programming", description: "Step through DP algorithms and state transitions.", to: "/dynamic-programming", icon: "🧠" },
+const categories = [
+  { title: "Arrays", description: "Array operations & two-pointer techniques.", to: "/arrays" },
+  { title: "Sorting", description: "O(n log n) algorithms and step-by-step sorts.", to: "/sorting" },
+  { title: "Graphs", description: "Pathfinding, BFS, DFS, and shortest paths.", to: "/graphs" },
+  { title: "Trees", description: "Binary trees, BSTs, and traversals.", to: "/trees" },
+  { title: "Strings", description: "Pattern matching and string transformations.", to: "/strings" },
+  { title: "Dynamic Programming", description: "Memoization and tabulation visualization.", to: "/dynamic-programming" },
 ];
 
+
+
 const Home = () => (
-  <section className="home-page">
-    <div className="home-hero">
-      <div>
-        <p className="hero-badge">Algorithm Visualizer</p>
-        <h1>Build intuition with clear algorithm animations</h1>
-        <p className="hero-description">
-          A modern algorithm visualizer for learning core computer science topics with
-          clean, responsive design.
+  <div className="home-container">
+    <section className="hero-section">
+      <div className="hero-content">
+        <h1 className="hero-title">Master Algorithms Through Visualization</h1>
+        <p className="hero-subtitle">
+          Interactive visual explanations for Data Structures, Algorithms, Dynamic Programming, Graphs, Trees, and more.
         </p>
       </div>
-      <div className="hero-panel">
-        <div className="hero-panel-card">
-          <p className="panel-label">Latest update</p>
-          <h2>Interactive playback controls</h2>
-          <p>Use play, pause, and step controls to follow each algorithm state.</p>
-        </div>
+    </section>
+
+    <section id="categories" className="categories-section">
+      <div className="categories-grid">
+        {categories.map((card) => (
+          <Link key={card.title} to={card.to} className="category-card">
+            <div className="category-header">
+              <h3>{card.title}</h3>
+            </div>
+            <p>{card.description}</p>
+          </Link>
+        ))}
       </div>
-    </div>
-
-    <div className="home-section-heading">
-      <h2>Explore categories</h2>
-      <p>Jump directly into topics that matter most for algorithm learning.</p>
-    </div>
-
-    <div className="home-cards">
-      {cards.map((card) => (
-        <Link key={card.title} to={card.to} className="home-card">
-          <div className="home-card-icon">{card.icon}</div>
-          <h3>{card.title}</h3>
-          <p>{card.description}</p>
-        </Link>
-      ))}
-    </div>
-  </section>
+    </section>
+  </div>
 );
 
 export default Home;
