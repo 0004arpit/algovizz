@@ -7,6 +7,24 @@ const algorithms = [
     to: "/arrays/prefix-sum",
     icon: "📊",
   },
+  {
+    title: "Moore Voting Algorithm",
+    description: "Find the majority element in an array using constant space.",
+    to: "/arrays/moore-voting",
+    icon: "🗳️",
+  },
+  {
+    title: "Kadane's Algorithm",
+    description: "Find the maximum subarray sum in O(n) time.",
+    to: "/arrays/kadanes-algorithm",
+    icon: "📈",
+  },
+  {
+    title: "Sweep Line",
+    description: "Find the maximum number of overlapping intervals using an event-based approach.",
+    to: "/arrays/sweep-line",
+    icon: "📅",
+  },
 ];
 
 const Arrays = () => (

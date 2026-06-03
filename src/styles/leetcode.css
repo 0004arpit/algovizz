@@ -351,12 +351,15 @@
 /* Explanation Panel */
 .lc-explanation-panel {
   background: #252526;
-  border-top: 1px solid #3c3c3c;
+  border-bottom: 1px solid #3c3c3c;
   padding: 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex-shrink: 0;
+  height: 180px !important;
+  min-height: 180px !important;
+  overflow-y: auto;
 }
 
 .lc-explanation-title {
@@ -376,9 +379,19 @@
 .lc-memory-section {
   padding: 16px;
   border-bottom: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+}
+
+.lc-memory-section:not(:last-child) {
+  height: 250px;
+  flex-shrink: 0;
+  overflow-y: auto;
 }
 
 .lc-memory-section:last-child {
+  flex: 1;
+  overflow-y: auto;
   border-bottom: none;
 }
 
@@ -388,6 +401,7 @@
   color: #858585;
   margin-bottom: 12px;
   letter-spacing: 0.05em;
+  flex-shrink: 0;
 }
 
 /* Stack */
