@@ -25,6 +25,18 @@ const algorithms = [
     to: "/sorting/merge-sort",
     icon: "🌲",
   },
+  {
+    title: "Quick Sort",
+    description: "Visualize a highly efficient, in-place sorting algorithm using the Divide and Conquer strategy and Lomuto partition.",
+    to: "/sorting/quick-sort",
+    icon: "⚡",
+  },
+  {
+    title: "Heap Sort",
+    description: "Visualize an O(n log n) in-place sorting algorithm based on the Binary Heap data structure.",
+    to: "/sorting/heap-sort",
+    icon: "⛰️",
+  },
 ];
 
 const Sorting = () => (

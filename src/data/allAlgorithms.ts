@@ -6,6 +6,21 @@ import { kadaneData } from "./algorithms/kadane";
 import { sweepLineData } from "./algorithms/sweepLine";
 import { insertionSortData } from "./algorithms/insertionSort";
 import { mergeSortData } from "./algorithms/mergeSort";
+import { quickSortData } from "./algorithms/quickSort";
+import { heapSortData } from "./algorithms/heapSort";
+import { bfsData } from "./algorithms/graphs/bfs";
+import { dfsData } from "./algorithms/graphs/dfs";
+import { dijkstraData } from "./algorithms/graphs/dijkstra";
+import { bellmanFordData } from "./algorithms/graphs/bellmanFord";
+import { floydWarshallData } from "./algorithms/graphs/floydWarshall";
+import { kruskalData } from "./algorithms/graphs/kruskal";
+import { primData } from "./algorithms/graphs/prim";
+import { kahnData } from "./algorithms/graphs/kahn";
+import { dfsTopologicalSortData } from "./algorithms/graphs/dfsTopologicalSort";
+import { dsuConnectedComponentsData } from "./algorithms/graphs/dsuConnectedComponents";
+import { kosarajuData } from "./algorithms/graphs/kosaraju";
+import { tarjanData } from "./algorithms/graphs/tarjan";
+import { dagTraversalData } from "./algorithms/graphs/dagTraversal";
 import { AlgorithmModuleData } from "../types/AlgorithmModule";
 
 export const allAlgorithms: AlgorithmModuleData[] = [
@@ -16,5 +31,20 @@ export const allAlgorithms: AlgorithmModuleData[] = [
   kadaneData,
   sweepLineData,
   insertionSortData,
-  mergeSortData
+  mergeSortData,
+  quickSortData,
+  heapSortData,
+  bfsData,
+  dfsData,
+  dijkstraData,
+  bellmanFordData,
+  floydWarshallData,
+  kruskalData,
+  primData,
+  kahnData,
+  dfsTopologicalSortData,
+  dsuConnectedComponentsData,
+  kosarajuData,
+  tarjanData,
+  dagTraversalData
 ];

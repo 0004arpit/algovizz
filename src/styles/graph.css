@@ -1,0 +1,189 @@
+/* Graph Visualization Engine */
+.lc-graph-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lc-graph-node {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.lc-graph-node circle {
+  fill: #1e1e1e;
+  stroke: #3c3c3c;
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.lc-graph-node text {
+  fill: #d4d4d4;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.lc-graph-node.current circle {
+  stroke: #569cd6;
+  fill: rgba(86, 156, 214, 0.2);
+  filter: drop-shadow(0 0 8px rgba(86, 156, 214, 0.8));
+}
+
+.lc-graph-node.visited circle {
+  stroke: #4ec9b0;
+  fill: rgba(78, 201, 176, 0.2);
+  filter: drop-shadow(0 0 8px rgba(78, 201, 176, 0.8));
+}
+
+.lc-graph-node.processing circle {
+  stroke: #dcdcaa;
+  fill: rgba(220, 220, 170, 0.2);
+  filter: drop-shadow(0 0 8px rgba(220, 220, 170, 0.8));
+}
+
+.lc-graph-node.completed circle {
+  stroke: #c586c0;
+  fill: rgba(197, 134, 192, 0.2);
+  filter: drop-shadow(0 0 8px rgba(197, 134, 192, 0.8));
+}
+
+.lc-graph-node.error circle {
+  stroke: #f14c4c;
+  fill: rgba(241, 76, 76, 0.2);
+  filter: drop-shadow(0 0 8px rgba(241, 76, 76, 0.8));
+}
+
+.lc-graph-node.queued circle {
+  stroke: #dcdcaa;
+  fill: rgba(220, 220, 170, 0.2);
+  filter: drop-shadow(0 0 8px rgba(220, 220, 170, 0.8));
+}
+
+.lc-graph-node.backtracking circle {
+  stroke: #ce9178;
+  fill: rgba(206, 145, 120, 0.2);
+  filter: drop-shadow(0 0 8px rgba(206, 145, 120, 0.8));
+}
+
+.lc-graph-edge {
+  stroke: #3c3c3c;
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.lc-graph-edge.active {
+  stroke: #dcdcaa;
+  stroke-width: 3;
+}
+
+.lc-graph-edge.relaxed {
+  stroke: #4ec9b0;
+  stroke-width: 3;
+}
+
+.lc-graph-edge.rejected {
+  stroke: #858585;
+  stroke-dasharray: 4;
+}
+
+.lc-graph-edge.mst {
+  stroke: #d7ba7d;
+  stroke-width: 3;
+}
+
+.lc-graph-edge.back {
+  stroke: #f14c4c;
+  stroke-width: 3;
+}
+
+.lc-graph-edge-weight {
+  fill: #9cdcfe;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  background: #1e1e1e;
+}
+
+.lc-graph-extra-label {
+  fill: #ce9178;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+/* Data Structure Visualization */
+.lc-graph-data-structure {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 30, 0.9);
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.lc-graph-ds-title {
+  color: #dcdcaa;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.lc-graph-ds-elements {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.lc-graph-ds-element {
+  width: 32px;
+  height: 32px;
+  background: #252526;
+  border: 1px solid #4ec9b0;
+  color: #d4d4d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+}
+
+.lc-graph-ds-label {
+  color: #858585;
+  font-size: 12px;
+  font-family: Consolas, monospace;
+}
+
+.lc-graph-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #f14c4c;
+}
+
+.lc-graph-error h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.lc-graph-error p {
+  color: #858585;
+  font-size: 14px;
+}

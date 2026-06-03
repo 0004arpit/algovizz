@@ -31,6 +31,36 @@ import InsertionSort from "./pages/InsertionSort";
 import { insertionSortData } from "./data/algorithms/insertionSort";
 import MergeSort from "./pages/MergeSort";
 import { mergeSortData } from "./data/algorithms/mergeSort";
+import QuickSort from "./pages/QuickSort";
+import { quickSortData } from "./data/algorithms/quickSort";
+import HeapSort from "./pages/HeapSort";
+import { heapSortData } from "./data/algorithms/heapSort";
+import { BFS } from "./pages/graphs/BFS";
+import { bfsData } from "./data/algorithms/graphs/bfs";
+import { DFS } from "./pages/graphs/DFS";
+import { dfsData } from "./data/algorithms/graphs/dfs";
+import { Dijkstra } from "./pages/graphs/Dijkstra";
+import { dijkstraData } from "./data/algorithms/graphs/dijkstra";
+import { BellmanFord } from "./pages/graphs/BellmanFord";
+import { bellmanFordData } from "./data/algorithms/graphs/bellmanFord";
+import { FloydWarshall } from "./pages/graphs/FloydWarshall";
+import { floydWarshallData } from "./data/algorithms/graphs/floydWarshall";
+import { Kruskal } from "./pages/graphs/Kruskal";
+import { kruskalData } from "./data/algorithms/graphs/kruskal";
+import { Prim } from "./pages/graphs/Prim";
+import { primData } from "./data/algorithms/graphs/prim";
+import { Kahn } from "./pages/graphs/Kahn";
+import { kahnData } from "./data/algorithms/graphs/kahn";
+import { DFSTopologicalSort } from "./pages/graphs/DFSTopologicalSort";
+import { dfsTopologicalSortData } from "./data/algorithms/graphs/dfsTopologicalSort";
+import { DSUConnectedComponents } from "./pages/graphs/DSUConnectedComponents";
+import { dsuConnectedComponentsData } from "./data/algorithms/graphs/dsuConnectedComponents";
+import { Kosaraju } from "./pages/graphs/Kosaraju";
+import { kosarajuData } from "./data/algorithms/graphs/kosaraju";
+import { Tarjan } from "./pages/graphs/Tarjan";
+import { tarjanData } from "./data/algorithms/graphs/tarjan";
+import { DAGTraversal } from "./pages/graphs/DAGTraversal";
+import { dagTraversalData } from "./data/algorithms/graphs/dagTraversal";
 
 const App = () => (
   <Routes>
@@ -116,6 +146,146 @@ const App = () => (
         <Route path="dry-run" element={<AlgorithmDryRun />} />
         <Route path="code" element={<AlgorithmCodeExplanation />} />
         <Route path="visualizer" element={<MergeSort />} />
+      </Route>
+
+      {/* Educational Module Route for Quick Sort */}
+      <Route path="sorting/quick-sort" element={<AlgorithmPageLayout data={quickSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<QuickSort />} />
+      </Route>
+
+      {/* Educational Module Route for Heap Sort */}
+      <Route path="sorting/heap-sort" element={<AlgorithmPageLayout data={heapSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<HeapSort />} />
+      </Route>
+
+      {/* Educational Module Route for BFS */}
+      <Route path="graphs/bfs" element={<AlgorithmPageLayout data={bfsData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<BFS />} />
+      </Route>
+
+      {/* Educational Module Route for DFS */}
+      <Route path="graphs/dfs" element={<AlgorithmPageLayout data={dfsData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DFS />} />
+      </Route>
+
+      {/* Educational Module Routes for Graph Algorithms */}
+      <Route path="graphs/dijkstra" element={<AlgorithmPageLayout data={dijkstraData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Dijkstra />} />
+      </Route>
+
+      <Route path="graphs/bellman-ford" element={<AlgorithmPageLayout data={bellmanFordData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<BellmanFord />} />
+      </Route>
+
+      <Route path="graphs/floyd-warshall" element={<AlgorithmPageLayout data={floydWarshallData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<FloydWarshall />} />
+      </Route>
+
+      <Route path="graphs/kruskal" element={<AlgorithmPageLayout data={kruskalData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Kruskal />} />
+      </Route>
+
+      <Route path="graphs/prim" element={<AlgorithmPageLayout data={primData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Prim />} />
+      </Route>
+
+      <Route path="graphs/kahn" element={<AlgorithmPageLayout data={kahnData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Kahn />} />
+      </Route>
+
+      <Route path="graphs/dfs-topological-sort" element={<AlgorithmPageLayout data={dfsTopologicalSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DFSTopologicalSort />} />
+      </Route>
+
+      <Route path="graphs/dsu-connected-components" element={<AlgorithmPageLayout data={dsuConnectedComponentsData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DSUConnectedComponents />} />
+      </Route>
+
+      <Route path="graphs/kosaraju" element={<AlgorithmPageLayout data={kosarajuData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Kosaraju />} />
+      </Route>
+
+      <Route path="graphs/tarjan" element={<AlgorithmPageLayout data={tarjanData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<Tarjan />} />
+      </Route>
+
+      <Route path="graphs/dag-traversal" element={<AlgorithmPageLayout data={dagTraversalData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<DAGTraversal />} />
       </Route>
 
       <Route path="sorting" element={<Sorting />} />
