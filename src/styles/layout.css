@@ -1,15 +1,17 @@
 .app-layout {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   background: var(--background);
+  overflow: hidden;
 }
 
 .content-area {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   margin-left: 280px;
   transition: margin-left 0.3s ease;
+  overflow: hidden;
 }
 
 .page-content {
@@ -18,12 +20,13 @@
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+  overflow-y: auto;
 }
 
 .page-content:has(.debugger-refactored) {
   max-width: none;
-  padding: 16px; /* Small padding so it's edge-to-edge but with a tiny gap, or 0 if desired */
-  height: calc(100vh - 64px); /* Assuming header is ~64px */
+  padding: 16px;
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -33,7 +36,7 @@
   max-width: none;
   padding: 0;
   margin: 0;
-  height: calc(100vh - 64px);
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;

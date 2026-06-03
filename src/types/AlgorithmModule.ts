@@ -19,6 +19,10 @@ export interface AlgorithmModuleData {
   id: string;
   title: string;
   category: string;
+  complexities?: {
+    time: string;
+    space: string;
+  };
   overview: {
     whatIsIt: string;
     whyUseful: string;

@@ -8,7 +8,22 @@
   gap: 20px;
   padding: 28px 40px 24px;
   background: transparent;
-  backdrop-filter: blur(14px);
+}
+
+.header.compact {
+  padding: 12px 40px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.header.compact h1 {
+  font-size: 1.5rem;
+}
+
+.header.compact p {
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+  color: #94a3b8;
 }
 
 .brand-block {

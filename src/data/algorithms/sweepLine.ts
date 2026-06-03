@@ -4,6 +4,10 @@ export const sweepLineData: AlgorithmModuleData = {
   id: "sweep-line",
   title: "Sweep Line Algorithm",
   category: "Arrays",
+  complexities: {
+    time: "O(n log n)",
+    space: "O(n)"
+  },
   overview: {
     whatIsIt: "Sweep Line Algorithm is a computational geometry algorithm where a conceptual 'line' is swept or moved across a space to solve problems, often involving intervals or segments.",
     whyUseful: "It transforms complex two-dimensional or range-based problems into simple one-dimensional sorted event processing, significantly reducing time complexity.",

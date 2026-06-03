@@ -4,6 +4,10 @@ export const prefixSumData: AlgorithmModuleData = {
   id: "prefix-sum",
   title: "Prefix Sum",
   category: "Arrays",
+  complexities: {
+    time: "O(n)",
+    space: "O(n)"
+  },
   overview: {
     whatIsIt: "A Prefix Sum array is an auxiliary array where each element at index i stores the cumulative sum of all elements from the beginning of the original array up to index i.",
     whyUseful: "It allows us to process range sum queries (the sum of elements between two indices L and R) in O(1) constant time after an initial O(N) preprocessing step.",

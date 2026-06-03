@@ -4,6 +4,10 @@ export const kadaneData: AlgorithmModuleData = {
   id: "kadanes-algorithm",
   title: "Kadane's Algorithm",
   category: "Arrays",
+  complexities: {
+    time: "O(n)",
+    space: "O(1)"
+  },
   overview: {
     whatIsIt: "Kadane's Algorithm is a dynamic programming algorithm used to find the maximum sum of a contiguous subarray within a one-dimensional array of numbers.",
     whyUseful: "It finds the maximum subarray sum in a single pass O(n) and uses only O(1) constant extra space, which is significantly faster than the naive O(n^2) or O(n^3) approaches.",

@@ -9,15 +9,11 @@ interface AlgorithmPageLayoutProps {
 
 const AlgorithmPageLayout: React.FC<AlgorithmPageLayoutProps> = ({ data }) => {
   const location = useLocation();
-  const basePath = `/arrays/${data.id}`;
+  const basePath = `/${data.category.toLowerCase().replace(/\s+/g, "-")}/${data.id}`;
 
   return (
     <div className="algo-module-container">
       <div className="algo-module-header">
-        <div className="algo-module-title-section">
-          <span className="algo-category">{data.category}</span>
-          <h1 className="algo-title">{data.title}</h1>
-        </div>
         <nav className="algo-module-nav">
           <NavLink to={`${basePath}/overview`} className={({ isActive }) => `algo-nav-link ${isActive || location.pathname === basePath ? 'active' : ''}`}>
             Overview

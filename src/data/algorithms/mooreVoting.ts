@@ -4,6 +4,10 @@ export const mooreVotingData: AlgorithmModuleData = {
   id: "moore-voting",
   title: "Moore Voting Algorithm",
   category: "Arrays",
+  complexities: {
+    time: "O(n)",
+    space: "O(1)"
+  },
   overview: {
     whatIsIt: "Moore's Voting Algorithm is an extremely efficient algorithm to find the majority element in an array. The majority element is defined as the element that appears more than ⌊n / 2⌋ times.",
     whyUseful: "It finds the majority element in a single pass O(n) and uses only O(1) constant extra space, completely eliminating the need for hash maps or sorting.",

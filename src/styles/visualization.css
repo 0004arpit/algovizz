@@ -35,7 +35,6 @@
   border: 1px solid rgba(71, 85, 105, 0.3);
   border-radius: 16px;
   padding: 32px;
-  backdrop-filter: blur(10px);
 }
 
 .canvas-header {
@@ -340,7 +339,6 @@
   background: rgba(30, 41, 59, 0.5);
   border: 1px solid rgba(71, 85, 105, 0.3);
   border-radius: 16px;
-  backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   overflow: hidden;

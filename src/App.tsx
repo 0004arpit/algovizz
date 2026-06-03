@@ -23,6 +23,14 @@ import { kadaneData } from "./data/algorithms/kadane";
 
 import SweepLine from "./pages/SweepLine";
 import { sweepLineData } from "./data/algorithms/sweepLine";
+import BubbleSort from "./pages/BubbleSort";
+import { bubbleSortData } from "./data/algorithms/bubbleSort";
+import SelectionSort from "./pages/SelectionSort";
+import { selectionSortData } from "./data/algorithms/selectionSort";
+import InsertionSort from "./pages/InsertionSort";
+import { insertionSortData } from "./data/algorithms/insertionSort";
+import MergeSort from "./pages/MergeSort";
+import { mergeSortData } from "./data/algorithms/mergeSort";
 
 const App = () => (
   <Routes>
@@ -68,6 +76,46 @@ const App = () => (
         <Route path="dry-run" element={<AlgorithmDryRun />} />
         <Route path="code" element={<AlgorithmCodeExplanation />} />
         <Route path="visualizer" element={<SweepLine />} />
+      </Route>
+
+      {/* Educational Module Route for Bubble Sort */}
+      <Route path="sorting/bubble-sort" element={<AlgorithmPageLayout data={bubbleSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<BubbleSort />} />
+      </Route>
+
+      {/* Educational Module Route for Selection Sort */}
+      <Route path="sorting/selection-sort" element={<AlgorithmPageLayout data={selectionSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<SelectionSort />} />
+      </Route>
+
+      {/* Educational Module Route for Insertion Sort */}
+      <Route path="sorting/insertion-sort" element={<AlgorithmPageLayout data={insertionSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<InsertionSort />} />
+      </Route>
+
+      {/* Educational Module Route for Merge Sort */}
+      <Route path="sorting/merge-sort" element={<AlgorithmPageLayout data={mergeSortData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<MergeSort />} />
       </Route>
 
       <Route path="sorting" element={<Sorting />} />
