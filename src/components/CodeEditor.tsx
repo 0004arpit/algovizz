@@ -29,7 +29,7 @@ const CodeEditor = ({ onClose }: CodeEditorProps) => {
     setIsExecuting(true);
     setOutput("Running...");
     try {
-      const response = await fetch('http://localhost:3001/api/execute', {
+      const response = await fetch(`http://${window.location.hostname}:3001/api/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
