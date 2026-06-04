@@ -29,6 +29,20 @@ const algorithms = [
     timeComplexity: "O(N log N)",
     spaceComplexity: "O(N)",
   },
+  {
+    title: "Binary Search",
+    description: "Find a target element in a sorted array in logarithmic time.",
+    to: "/arrays/binary-search",
+    timeComplexity: "O(log N)",
+    spaceComplexity: "O(1)",
+  },
+  {
+    title: "Next Greater Element",
+    description: "Find the next greater element for every element using a monotonic stack.",
+    to: "/arrays/next-greater-element",
+    timeComplexity: "O(N)",
+    spaceComplexity: "O(N)",
+  },
 ];
 
 const Arrays = () => (

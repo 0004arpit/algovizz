@@ -18,7 +18,7 @@ const Home = () => (
       <div className="hero-content">
         <h1 className="hero-title">Master Algorithms Through Visualization</h1>
         <p className="hero-subtitle">
-          Interactive visual explanations for Data Structures, Algorithms, Dynamic Programming, Graphs, Trees, and more.
+          Master complex computer science concepts through immersive visual algorithms, step-by-step dry runs, and a fully integrated practice IDE.
         </p>
       </div>
     </section>

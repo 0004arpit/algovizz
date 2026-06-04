@@ -6,15 +6,66 @@ import "../styles/ide-page.css";
 
 const IDEPage = () => {
   const [selectedAlgo, setSelectedAlgo] = useState<IDEAlgorithm>(ideData[0].algorithms[0]);
-  const [code, setCode] = useState(selectedAlgo.starterCode);
+  const [language, setLanguage] = useState("cpp");
+  // Default code based on selected language and algorithm
+  const getDefaultCode = (algo: IDEAlgorithm, lang: string) => {
+    return (algo.starterCode && algo.starterCode[lang]) ? algo.starterCode[lang] : "";
+  };
+  const [code, setCode] = useState(() => getDefaultCode(ideData[0].algorithms[0], "cpp"));
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [language, setLanguage] = useState("javascript");
   const [activeTab, setActiveTab] = useState("description");
+  const [executionResults, setExecutionResults] = useState<any[] | null>(null);
+  const [isExecuting, setIsExecuting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Reset code when algorithm changes
+  // Reset code when algorithm or language changes
   useEffect(() => {
-    setCode(selectedAlgo.starterCode);
-  }, [selectedAlgo]);
+    setCode(getDefaultCode(selectedAlgo, language));
+    setExecutionResults(null);
+  }, [selectedAlgo, language]);
+
+  const handleRunCode = async (isSubmit = false) => {
+    setIsExecuting(true);
+    setIsSubmitted(isSubmit);
+    setExecutionResults(null);
+    setActiveTab("testcases"); // switch to test cases tab to see results
+
+    const testCasesToRun = isSubmit 
+      ? selectedAlgo.testCases 
+      : selectedAlgo.testCases.filter(tc => !tc.isHidden);
+
+    try {
+      const response = await fetch('http://localhost:3001/api/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          language,
+          code,
+          testCases: testCasesToRun
+        })
+      });
+      const data = await response.json();
+      if (data.results) {
+        const fixedResults = data.results.map((r: any) => {
+          if (!r.passed && !r.error && r.actualOutput !== undefined && r.expectedOutput !== undefined) {
+            const normalize = (s: string) => String(s).replace(/\r/g, '').trim();
+            if (normalize(r.actualOutput) === normalize(r.expectedOutput)) {
+              return { ...r, passed: true, actualOutput: normalize(r.actualOutput) };
+            }
+          }
+          return r;
+        });
+        setExecutionResults(fixedResults);
+      } else {
+        setExecutionResults([{ passed: false, error: data.error || 'Unknown Error' }]);
+      }
+    } catch (err) {
+      console.error("Execution failed", err);
+      setExecutionResults([{ passed: false, error: 'Failed to connect to execution server' }]);
+    } finally {
+      setIsExecuting(false);
+    }
+  };
 
   const handleSelectAlgo = (algo: IDEAlgorithm) => {
     setSelectedAlgo(algo);
@@ -42,8 +93,12 @@ const IDEPage = () => {
           </button>
         </div>
         <div className="ide-nav-right">
-          <button className="ide-run-btn">Run</button>
-          <button className="ide-submit-btn">Submit</button>
+          <button className="ide-run-btn" onClick={() => handleRunCode(false)} disabled={isExecuting}>
+            {isExecuting && !isSubmitted ? "Running..." : "Run"}
+          </button>
+          <button className="ide-submit-btn" onClick={() => handleRunCode(true)} disabled={isExecuting}>
+            {isExecuting && isSubmitted ? "Submitting..." : "Submit"}
+          </button>
         </div>
       </nav>
 
@@ -82,17 +137,57 @@ const IDEPage = () => {
             {activeTab === "testcases" && (
               <div className="ide-testcases-tab">
                 <h3>Test Cases</h3>
-                {selectedAlgo.testCases.map((tc, idx) => (
-                  <div key={idx} className="testcase-card">
-                    <div className="tc-header">Case {idx + 1}</div>
-                    <div className="tc-body">
-                      <div className="tc-label">Input:</div>
-                      <div className="tc-value">{tc.input}</div>
-                      <div className="tc-label">Expected Output:</div>
-                      <div className="tc-value">{tc.expectedOutput}</div>
-                    </div>
+                
+                {isSubmitted && executionResults && executionResults.length > 0 && executionResults.every(r => r.passed) && (
+                  <div className="success-banner" style={{ background: '#22c55e22', color: '#4ade80', padding: '12px', borderRadius: '8px', marginBottom: '16px', border: '1px solid #22c55e' }}>
+                    <strong>Success!</strong> {executionResults.length}/{executionResults.length} Test Cases Passed!
                   </div>
-                ))}
+                )}
+
+                {(isSubmitted ? selectedAlgo.testCases : selectedAlgo.testCases.filter(tc => !tc.isHidden)).map((tc, idx) => {
+                  const res = executionResults ? executionResults[idx] : null;
+                  return (
+                    <div key={idx} className="testcase-card">
+                      <div className="tc-header flex-between">
+                        <span>Case {idx + 1} {tc.isHidden ? "(Hidden)" : ""}</span>
+                        {res && (
+                          <span className={`status-badge ${res.passed ? 'passed' : 'failed'}`}>
+                            {res.passed ? 'Passed' : 'Failed'}
+                          </span>
+                        )}
+                      </div>
+                      <div className="tc-body">
+                        {tc.isHidden ? (
+                          <div className="tc-value" style={{ color: '#888', fontStyle: 'italic' }}>Hidden Test Case</div>
+                        ) : (
+                          <>
+                            <div className="tc-label">Input:</div>
+                            <div className="tc-value">{tc.input}</div>
+                            <div className="tc-label">Expected Output:</div>
+                            <div className="tc-value">{tc.expectedOutput}</div>
+                          </>
+                        )}
+                        {res && !res.passed && (
+                          <>
+                            <div className="tc-label">Actual Output:</div>
+                            <div className="tc-value error">{res.actualOutput || res.error || "No Output"}</div>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+                {executionResults && executionResults.length === 1 && executionResults[0].error && !selectedAlgo.testCases[0] && (
+                   <div className="testcase-card">
+                     <div className="tc-header flex-between">
+                        <span>Execution Error</span>
+                        <span className="status-badge failed">Failed</span>
+                     </div>
+                     <div className="tc-body">
+                        <div className="tc-value error">{executionResults[0].error}</div>
+                     </div>
+                   </div>
+                )}
               </div>
             )}
           </div>
@@ -102,10 +197,6 @@ const IDEPage = () => {
         <div className="ide-right-pane">
           <div className="ide-pane-header flex-between">
             <select className="ide-lang-select" value={language} onChange={(e) => setLanguage(e.target.value)}>
-              <option value="javascript">JavaScript</option>
-              <option value="typescript">TypeScript</option>
-              <option value="python">Python</option>
-              <option value="java">Java</option>
               <option value="cpp">C++</option>
             </select>
           </div>

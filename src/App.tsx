@@ -20,6 +20,10 @@ import AlgorithmCodeExplanation from "./components/algorithm/AlgorithmCodeExplan
 import { prefixSumData } from "./data/algorithms/prefixSum";
 import { mooreVotingData } from "./data/algorithms/mooreVoting";
 import { kadaneData } from "./data/algorithms/kadane";
+import BinarySearch from "./pages/BinarySearch";
+import { binarySearchData } from "./data/algorithms/binarySearch";
+import NextGreaterElement from "./pages/NextGreaterElement";
+import { nextGreaterElementData } from "./data/algorithms/nextGreaterElement";
 
 import SweepLine from "./pages/SweepLine";
 import { sweepLineData } from "./data/algorithms/sweepLine";
@@ -153,6 +157,26 @@ const App = () => (
         <Route path="dry-run" element={<AlgorithmDryRun />} />
         <Route path="code" element={<AlgorithmCodeExplanation />} />
         <Route path="visualizer" element={<Kadane />} />
+      </Route>
+
+      {/* Educational Module Route for Binary Search */}
+      <Route path="arrays/binary-search" element={<AlgorithmPageLayout data={binarySearchData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<BinarySearch />} />
+      </Route>
+
+      {/* Educational Module Route for Next Greater Element */}
+      <Route path="arrays/next-greater-element" element={<AlgorithmPageLayout data={nextGreaterElementData} />}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<AlgorithmOverview />} />
+        <Route path="theory" element={<AlgorithmTheory />} />
+        <Route path="dry-run" element={<AlgorithmDryRun />} />
+        <Route path="code" element={<AlgorithmCodeExplanation />} />
+        <Route path="visualizer" element={<NextGreaterElement />} />
       </Route>
 
       {/* Educational Module Route for Sweep Line Algorithm */}
