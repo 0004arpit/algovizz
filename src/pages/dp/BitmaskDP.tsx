@@ -11,22 +11,60 @@ export const BitmaskDP: React.FC = () => {
 
   const generateSteps = (config: DPGenerationConfig) => {
     // Default distances for 4 cities
-    const dist = [
+    let dist = [
       [0, 10, 15, 20],
       [10, 0, 35, 25],
       [15, 35, 0, 30],
       [20, 25, 30, 0]
     ];
+
+    if (config.inputArray) {
+      try {
+        const parsed = JSON.parse(config.inputArray);
+        if (Array.isArray(parsed) && parsed.length > 0 && Array.isArray(parsed[0])) {
+          dist = parsed;
+        } else {
+          const nums = config.inputArray.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
+          const size = Math.floor(Math.sqrt(nums.length));
+          if (size * size === nums.length && size > 1) {
+            const newDist = [];
+            for (let i = 0; i < size; i++) {
+              newDist.push(nums.slice(i * size, (i + 1) * size));
+            }
+            dist = newDist;
+          }
+        }
+      } catch (e) {
+        const nums = config.inputArray.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
+        const size = Math.floor(Math.sqrt(nums.length));
+        if (size * size === nums.length && size > 1) {
+          const newDist = [];
+          for (let i = 0; i < size; i++) {
+            newDist.push(nums.slice(i * size, (i + 1) * size));
+          }
+          dist = newDist;
+        }
+      }
+    }
     
     const n = dist.length;
     
-    // Set up Graph nodes and edges for 4 cities
-    const nodes = [
-      { id: '0', label: 'City 0', x: 200, y: 50, className: 'node-default' },
-      { id: '1', label: 'City 1', x: 400, y: 150, className: 'node-default' },
-      { id: '2', label: 'City 2', x: 200, y: 250, className: 'node-default' },
-      { id: '3', label: 'City 3', x: 50, y: 150, className: 'node-default' },
-    ];
+    // Set up Graph nodes and edges
+    const nodes = [];
+    const radius = 180;
+    const centerX = 300;
+    const centerY = 250;
+    
+    for (let i = 0; i < n; i++) {
+      const angle = (i / n) * 2 * Math.PI - Math.PI / 2;
+      nodes.push({ 
+        id: String(i), 
+        label: `City ${i}`, 
+        x: centerX + radius * Math.cos(angle), 
+        y: centerY + radius * Math.sin(angle), 
+        className: 'node-default' 
+      });
+    }
     
     const baseEdges: any[] = [];
     for (let i = 0; i < n; i++) {
@@ -72,12 +110,13 @@ export const BitmaskDP: React.FC = () => {
 
       const currentNodes = nodes.map(node => ({
         ...node,
-        className: activeNodes.includes(node.id) ? (node.id === String(activeJ) ? 'node-active' : 'node-visited') : 'node-default'
+        state: activeNodes.includes(node.id) ? (node.id === String(activeJ) ? 'active' : 'relaxed') : 'default'
       }));
 
       const currentEdges = baseEdges.map(edge => ({
         ...edge,
-        className: activeEdges.includes(edge.id) ? 'edge-active' : 'edge-default'
+        state: activeEdges.includes(edge.id) ? 'active' : 'default',
+        isDirected: true
       }));
 
       steps.push({
@@ -98,6 +137,14 @@ export const BitmaskDP: React.FC = () => {
         graphData: {
           nodes: currentNodes,
           edges: currentEdges
+        },
+        grid2d: {
+          name: 'DP Table (Masks x End City)',
+          rows: Array.from({length: 1<<n}, (_, idx) => `Mask ${idx.toString(2).padStart(n, '0')}`),
+          cols: Array.from({length: n}, (_, idx) => `City ${idx}`),
+          values: dpStr.map(r => [...r]),
+          activeCell: activeMask !== undefined ? { r: activeMask, c: activeJ !== undefined ? activeJ : (activeI !== undefined ? activeI : 0) } : undefined,
+          compareCells: activeMask !== undefined && activeJ !== undefined && activeI !== undefined ? [{ r: activeMask ^ (1 << activeJ), c: activeI }] : []
         },
         inputs: [
           { label: 'Cities', value: String(n) }
@@ -162,14 +209,28 @@ export const BitmaskDP: React.FC = () => {
     generateSteps({});
   }, []);
 
+  const handleRandomize = (): Partial<DPGenerationConfig> => {
+    const n = Math.floor(Math.random() * 3) + 3; // 3 to 5 cities
+    const newDist = Array(n).fill(0).map(() => Array(n).fill(0));
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const d = Math.floor(Math.random() * 40) + 10;
+        newDist[i][j] = d;
+        newDist[j][i] = d;
+      }
+    }
+    return { inputArray: JSON.stringify(newDist) };
+  };
+
   return (
     <div className="leetcode-layout">
       <DPAlgorithmLayout
-        algorithmId="tsp"
+        algorithmId="bitmask-dp"
         codeSnippet={bitmaskDPData.codeExplanation.code}
         onGenerate={generateSteps}
+        onRandomize={handleRandomize}
         player={player}
-        requiresArray={false}
+        requiresArray={true}
       />
     </div>
   );

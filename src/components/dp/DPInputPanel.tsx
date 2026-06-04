@@ -3,6 +3,7 @@ import { DPGenerationConfig } from './DPTypes';
 
 interface DPInputPanelProps {
   onGenerate: (config: DPGenerationConfig) => void;
+  onRandomize?: () => Partial<DPGenerationConfig>;
   disabled?: boolean;
   requiresArray?: boolean;
   requiresString1?: boolean;
@@ -15,6 +16,7 @@ interface DPInputPanelProps {
 
 export const DPInputPanel: React.FC<DPInputPanelProps> = ({
   onGenerate,
+  onRandomize,
   disabled,
   requiresArray,
   requiresString1,
@@ -44,6 +46,31 @@ export const DPInputPanel: React.FC<DPInputPanelProps> = ({
       weightsArray: requiresWeightsValues ? weights : undefined,
       valuesArray: requiresWeightsValues ? values : undefined,
     });
+  };
+
+  const handleRandomize = () => {
+    if (onRandomize) {
+      const updates = onRandomize();
+      if (updates.inputArray !== undefined) setInputArray(updates.inputArray);
+      if (updates.inputString1 !== undefined) setInputString1(updates.inputString1);
+      if (updates.inputString2 !== undefined) setInputString2(updates.inputString2);
+      if (updates.target !== undefined) setTarget(updates.target);
+      if (updates.rows !== undefined) setRows(updates.rows);
+      if (updates.cols !== undefined) setCols(updates.cols);
+      if (updates.weightsArray !== undefined) setWeights(updates.weightsArray);
+      if (updates.valuesArray !== undefined) setValues(updates.valuesArray);
+      
+      onGenerate({
+        inputArray: updates.inputArray !== undefined ? updates.inputArray : (requiresArray ? inputArray : undefined),
+        inputString1: updates.inputString1 !== undefined ? updates.inputString1 : (requiresString1 ? inputString1 : undefined),
+        inputString2: updates.inputString2 !== undefined ? updates.inputString2 : (requiresString2 ? inputString2 : undefined),
+        target: updates.target !== undefined ? updates.target : (requiresTarget ? target : undefined),
+        rows: updates.rows !== undefined ? updates.rows : (requiresRows ? rows : undefined),
+        cols: updates.cols !== undefined ? updates.cols : (requiresCols ? cols : undefined),
+        weightsArray: updates.weightsArray !== undefined ? updates.weightsArray : (requiresWeightsValues ? weights : undefined),
+        valuesArray: updates.valuesArray !== undefined ? updates.valuesArray : (requiresWeightsValues ? values : undefined),
+      });
+    }
   };
 
   return (
@@ -159,6 +186,17 @@ export const DPInputPanel: React.FC<DPInputPanelProps> = ({
       >
         Generate
       </button>
+
+      {onRandomize && (
+        <button
+          onClick={handleRandomize}
+          disabled={disabled}
+          className="lc-btn"
+          style={{ padding: '4px 12px' }}
+        >
+          Randomize Cities
+        </button>
+      )}
     </div>
   );
 };

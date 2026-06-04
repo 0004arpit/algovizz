@@ -9,6 +9,7 @@ interface DPAlgorithmLayoutProps {
   algorithmId: string;
   codeSnippet: string;
   onGenerate: (config: DPGenerationConfig) => void;
+  onRandomize?: () => Partial<DPGenerationConfig>;
   player: VisualizationPlayerResult<DPVisualState>;
   requiresArray?: boolean;
   requiresString1?: boolean;
@@ -22,6 +23,7 @@ interface DPAlgorithmLayoutProps {
 export const DPAlgorithmLayout: React.FC<DPAlgorithmLayoutProps> = ({
   codeSnippet,
   onGenerate,
+  onRandomize,
   player,
   requiresArray,
   requiresString1,
@@ -144,6 +146,7 @@ export const DPAlgorithmLayout: React.FC<DPAlgorithmLayoutProps> = ({
           <span>Visualization</span>
           <DPInputPanel
             onGenerate={onGenerate}
+            onRandomize={onRandomize}
             disabled={isPlaying || currentIndex > 0}
             requiresArray={requiresArray}
             requiresString1={requiresString1}
