@@ -16,7 +16,7 @@ const Sidebar = () => (
     <div className="sidebar-brand">
       <span className="brand-mark">AV</span>
       <div>
-        <p className="brand-title">Algorithm Visualizer</p>
+        <p className="brand-title">algovizz</p>
         <p className="brand-subtitle">Explore visually</p>
       </div>
     </div>

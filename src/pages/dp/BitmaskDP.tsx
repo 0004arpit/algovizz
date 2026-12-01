@@ -4,6 +4,7 @@ import { bitmaskDPData } from '../../data/algorithms/dp/bitmaskDP';
 import { DPAlgorithmLayout } from '../../components/dp/DPAlgorithmLayout';
 import { DPVisualState, DPGenerationConfig } from '../../components/dp/DPTypes';
 import { AlgorithmState } from '../../types/AlgorithmState';
+import type { GraphEdge, GraphNode } from '../../components/graph/GraphTypes';
 
 export const BitmaskDP: React.FC = () => {
   const [states, setStates] = useState<AlgorithmState<DPVisualState>[]>([]);
@@ -50,7 +51,7 @@ export const BitmaskDP: React.FC = () => {
     const n = dist.length;
     
     // Set up Graph nodes and edges
-    const nodes = [];
+    const nodes: (Pick<GraphNode, 'id' | 'label' | 'x' | 'y'> & { className: string })[] = [];
     const radius = 180;
     const centerX = 300;
     const centerY = 250;
@@ -66,7 +67,7 @@ export const BitmaskDP: React.FC = () => {
       });
     }
     
-    const baseEdges: any[] = [];
+    const baseEdges: (Pick<GraphEdge, 'id' | 'source' | 'target' | 'label'> & { className: string })[] = [];
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
         baseEdges.push({

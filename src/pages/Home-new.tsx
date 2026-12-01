@@ -20,7 +20,7 @@ const Home = () => (
   <div className="home">
     <section className="hero">
       <div className="hero-content">
-        <h1 className="hero-title">Interactive Algorithm Visualizer</h1>
+        <h1 className="hero-title">algovizz</h1>
         <p className="hero-subtitle">
           Master computer science algorithms through interactive visualizations. Watch algorithms
           execute step by step and build intuition for complex concepts.

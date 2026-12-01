@@ -1,3 +1,4 @@
+import { loader } from "@monaco-editor/react";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -6,6 +7,8 @@ import "./styles/theme.css";
 import "./styles/components.css";
 import "./styles/global.css";
 import "./styles/visualization.css";
+
+loader.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.58.0/min/vs" } });
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

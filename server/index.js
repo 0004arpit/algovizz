@@ -1,72 +1,130 @@
 const express = require('express');
 const cors = require('cors');
-const { spawn, execSync } = require('child_process');
+const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3901;
 
-app.use(cors());
-app.use(express.json());
+// This server compiles and runs whatever code it receives, with no sandbox.
+// Serve it on loopback only, to the local Vite dev server only. Never deploy it as-is.
+const HOST = '127.0.0.1';
+const ALLOWED_ORIGINS = new Set(
+    (process.env.ALLOWED_ORIGINS ||
+        'http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173').split(',').map((origin) => origin.trim()).filter(isLocalOrigin)
+);
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
 
-// Helper to execute code with timeout
-const executeCommand = (command, args, stdin, cwd) => {
-    return new Promise((resolve, reject) => {
-        const process = spawn(command, args, { cwd });
-        let stdout = '';
-        let stderr = '';
-        
-        let timeoutId = setTimeout(() => {
-            process.kill();
-            resolve({ error: 'Execution Timed Out' });
-        }, 5000); // 5 seconds timeout
+const MAX_TEST_CASES = 20;
+const MAX_INPUT_CHARS = 10000;
+const MAX_OUTPUT_BYTES = 1000000;
+const RUN_TIMEOUT_MS = 5000;
+const COMPILE_TIMEOUT_MS = 15000;
 
-        if (stdin) {
-            process.stdin.write(stdin);
-            process.stdin.end();
-        }
+// Refuse other websites (Origin) and DNS-rebinding pages (Host) before any code runs.
+app.use((req, res, next) => {
+    if (!ALLOWED_HOSTS.has(req.headers.host)) {
+        return res.status(403).json({ error: 'Forbidden host' });
+    }
+    if (req.headers.origin && !ALLOWED_ORIGINS.has(req.headers.origin)) {
+        return res.status(403).json({ error: 'Forbidden origin' });
+    }
+    next();
+});
+app.use(cors({ origin: [...ALLOWED_ORIGINS] }));
+app.use(express.json({ limit: '64kb' }));
 
-        process.stdout.on('data', (data) => {
-            stdout += data.toString();
-        });
+function isLocalOrigin(origin) {
+    try {
+        const url = new URL(origin);
+        return (url.protocol === 'http:' || url.protocol === 'https:') &&
+            (url.hostname === 'localhost' || url.hostname === HOST) && url.origin === origin;
+    } catch {
+        return false;
+    }
+}
 
-        process.stderr.on('data', (data) => {
-            stderr += data.toString();
-        });
+// Run without a shell. On POSIX, the child leads a process group for cleanup.
+const executeCommand = (command, args, stdin, cwd, timeoutMs, timeoutError) => {
+    return new Promise((resolve) => {
+        const posix = process.platform !== 'win32';
+        const child = spawn(command, args, { cwd, detached: posix });
+        const stdout = [];
+        const stderr = [];
+        let totalBytes = 0;
+        let error;
 
-        process.on('close', (code) => {
-            clearTimeout(timeoutId);
-            if (code !== 0 && stderr) {
-                resolve({ error: stderr });
-            } else {
-                resolve({ output: stdout.trim() });
+        const killGroup = () => {
+            if (!child.pid) return;
+            try {
+                if (posix) process.kill(-child.pid, 'SIGKILL');
+                else child.kill('SIGKILL');
+            } catch (err) {
+                if (err.code !== 'ESRCH') console.error('Failed to stop child process', err);
             }
+        };
+        const stop = (message) => {
+            error ??= message;
+            killGroup();
+        };
+        const onOutput = (chunks) => (chunk) => {
+            if (error) return;
+            totalBytes += chunk.length;
+            if (totalBytes > MAX_OUTPUT_BYTES) {
+                stop('Output Limit Exceeded');
+                return;
+            }
+            chunks.push(chunk);
+        };
+
+        const timeoutId = setTimeout(() => stop(timeoutError), timeoutMs);
+        child.stdout.on('data', onOutput(stdout));
+        child.stderr.on('data', onOutput(stderr));
+        child.stdin.on('error', () => {});
+        child.stdin.end(stdin);
+        child.on('error', (err) => { error ??= err.message; });
+        child.on('exit', () => {
+            if (posix) killGroup();
         });
-        
-        process.on('error', (err) => {
+        child.on('close', (code, signal) => {
             clearTimeout(timeoutId);
-            resolve({ error: err.message });
+            if (error || code !== 0) {
+                resolve({ error: error || Buffer.concat(stderr).toString().trim() ||
+                    (signal ? `Process terminated by ${signal}` : `Process exited with code ${code}`) });
+                return;
+            }
+            resolve({ output: Buffer.concat(stdout).toString().trim() });
         });
     });
 };
 
 app.post('/api/execute', async (req, res) => {
-    const { language, code, testCases } = req.body;
-    
-    if (!language || !code || !testCases || !Array.isArray(testCases)) {
+    const { language, code, testCases } = req.body || {};
+
+    if (!language || typeof code !== 'string' || !code || !Array.isArray(testCases)) {
         return res.status(400).json({ error: 'Missing required parameters' });
+    }
+    if (testCases.length > MAX_TEST_CASES) {
+        return res.status(400).json({ error: `At most ${MAX_TEST_CASES} test cases per run.` });
+    }
+    const casesAreValid = testCases.every((tc) =>
+        tc && typeof tc.input === 'string' && tc.input.length <= MAX_INPUT_CHARS &&
+        typeof tc.expectedOutput === 'string'
+    );
+    if (!casesAreValid) {
+        return res.status(400).json({ error: 'Each test case needs a string input and expectedOutput.' });
     }
 
     const runId = crypto.randomUUID();
     const tempDir = path.join(__dirname, 'temp', runId);
-    
+
     try {
         fs.mkdirSync(tempDir, { recursive: true });
-        
+
         let command, args, fileName;
-        
+
         // Setup based on language
         if (language === 'javascript') {
             fileName = 'script.js';
@@ -82,11 +140,10 @@ app.post('/api/execute', async (req, res) => {
             fileName = 'main.cpp';
             const exeName = process.platform === 'win32' ? 'main.exe' : 'main';
             fs.writeFileSync(path.join(tempDir, fileName), code);
-            // Compile
-            try {
-                execSync(`g++ ${fileName} -o ${exeName}`, { cwd: tempDir, stdio: 'pipe' });
-            } catch (err) {
-                return res.json({ results: [{ error: `Compilation Error: ${err.stderr.toString()}` }] });
+            const compile = await executeCommand('g++', [fileName, '-o', exeName], '', tempDir,
+                COMPILE_TIMEOUT_MS, 'Compilation Timed Out');
+            if (compile.error) {
+                return res.json({ results: [{ error: `Compilation Error: ${compile.error}` }] });
             }
             command = process.platform === 'win32' ? 'main.exe' : './main';
             args = [];
@@ -96,11 +153,10 @@ app.post('/api/execute', async (req, res) => {
             // Replace any public class <Name> with public class Main just in case
             let javaCode = code.replace(/public\s+class\s+\w+/g, 'public class Main');
             fs.writeFileSync(path.join(tempDir, fileName), javaCode);
-            // Compile
-            try {
-                execSync(`javac ${fileName}`, { cwd: tempDir, stdio: 'pipe' });
-            } catch (err) {
-                return res.json({ results: [{ error: `Compilation Error: ${err.stderr.toString()}` }] });
+            const compile = await executeCommand('javac', [fileName], '', tempDir,
+                COMPILE_TIMEOUT_MS, 'Compilation Timed Out');
+            if (compile.error) {
+                return res.json({ results: [{ error: `Compilation Error: ${compile.error}` }] });
             }
             command = 'java';
             args = ['Main'];
@@ -112,18 +168,19 @@ app.post('/api/execute', async (req, res) => {
         const results = [];
         for (let i = 0; i < testCases.length; i++) {
             const { input, expectedOutput } = testCases[i];
-            
+
             // Format input: ensure trailing newline
             const formattedInput = input.endsWith('\\n') ? input.replace(/\\n/g, '\n') : input + '\n';
-            
+
             // Re-resolve the correct command for Windows local execution if it's the current dir
             let finalCommand = command;
             if (command === 'main.exe' || command === './main') {
                 finalCommand = path.join(tempDir, command);
             }
 
-            const { output, error } = await executeCommand(finalCommand, args, formattedInput, tempDir);
-            
+            const { output, error } = await executeCommand(finalCommand, args, formattedInput, tempDir,
+                RUN_TIMEOUT_MS, 'Execution Timed Out');
+
             if (error) {
                 results.push({
                     passed: false,
@@ -143,9 +200,9 @@ app.post('/api/execute', async (req, res) => {
                 });
             }
         }
-        
+
         res.json({ results });
-        
+
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
@@ -159,8 +216,6 @@ app.post('/api/execute', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Execution Server running on port ${PORT}`);
+app.listen(PORT, HOST, () => {
+    console.log(`Execution Server running on http://${HOST}:${PORT}`);
 });
-
-// trigger nodemon
