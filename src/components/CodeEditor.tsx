@@ -1,5 +1,6 @@
 import Editor from "@monaco-editor/react";
 import { useState, useEffect } from "react";
+import { executeCode } from "../utils/executeApi";
 import "../styles/code-editor.css";
 
 interface CodeEditorProps {
@@ -28,27 +29,15 @@ const CodeEditor = ({ onClose }: CodeEditorProps) => {
   const handleRunCode = async () => {
     setIsExecuting(true);
     setOutput("Running...");
-    try {
-      const response = await fetch(`http://127.0.0.1:3901/api/execute`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          language,
-          code,
-          testCases: [{ input: "", expectedOutput: "IGNORE" }] // dummy testcase to just get stdout
-        })
-      });
-      const data = await response.json();
-      if (data.results && data.results.length > 0) {
-        setOutput(data.results[0].actualOutput || data.results[0].error || "No Output");
-      } else {
-        setOutput(data.error || "Unknown Error");
-      }
-    } catch (err) {
-      setOutput("Failed to connect to execution server");
-    } finally {
-      setIsExecuting(false);
+    const data = await executeCode(language, code, [
+      { input: "", expectedOutput: "IGNORE" },
+    ]);
+    if (data.results && data.results.length > 0) {
+      setOutput(data.results[0].actualOutput || data.results[0].error || "No Output");
+    } else {
+      setOutput(data.error || "Unknown Error");
     }
+    setIsExecuting(false);
   };
 
   return (

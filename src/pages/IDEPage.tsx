@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Editor from "@monaco-editor/react";
 import { Link } from "react-router-dom";
 import { ideData, IDEAlgorithm } from "../data/ideData";
+import { executeCode } from "../utils/executeApi";
 import "../styles/ide-page.css";
 
 const IDEPage = () => {
@@ -34,37 +35,22 @@ const IDEPage = () => {
       ? selectedAlgo.testCases 
       : selectedAlgo.testCases.filter(tc => !tc.isHidden);
 
-    try {
-      const response = await fetch(`http://127.0.0.1:3901/api/execute`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          language,
-          code,
-          testCases: testCasesToRun
-        })
-      });
-      const data = await response.json();
-      if (data.results) {
-        const fixedResults = data.results.map((r: any) => {
-          if (!r.passed && !r.error && r.actualOutput !== undefined && r.expectedOutput !== undefined) {
-            const normalize = (s: string) => String(s).replace(/\r/g, '').trim();
-            if (normalize(r.actualOutput) === normalize(r.expectedOutput)) {
-              return { ...r, passed: true, actualOutput: normalize(r.actualOutput) };
-            }
+    const data = await executeCode(language, code, testCasesToRun);
+    if (data.results) {
+      const fixedResults = data.results.map((r) => {
+        if (!r.passed && !r.error && r.actualOutput !== undefined && r.expectedOutput !== undefined) {
+          const normalize = (s: string) => String(s).replace(/\r/g, '').trim();
+          if (normalize(r.actualOutput) === normalize(r.expectedOutput)) {
+            return { ...r, passed: true, actualOutput: normalize(r.actualOutput) };
           }
-          return r;
-        });
-        setExecutionResults(fixedResults);
-      } else {
-        setExecutionResults([{ passed: false, error: data.error || 'Unknown Error' }]);
-      }
-    } catch (err) {
-      console.error("Execution failed", err);
-      setExecutionResults([{ passed: false, error: 'Failed to connect to execution server' }]);
-    } finally {
-      setIsExecuting(false);
+        }
+        return r;
+      });
+      setExecutionResults(fixedResults);
+    } else {
+      setExecutionResults([{ passed: false, error: data.error || 'Unknown Error' }]);
     }
+    setIsExecuting(false);
   };
 
   const handleSelectAlgo = (algo: IDEAlgorithm) => {
