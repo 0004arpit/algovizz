@@ -43,7 +43,7 @@ export const TreeInputPanel: React.FC<TreeInputPanelProps> = ({
   return (
     <div className="lc-header-controls" style={{ flexWrap: 'wrap' }}>
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <label style={{ fontSize: '12px', color: '#858585' }}>Tree (Array):</label>
+        <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Tree (Array):</label>
         <input 
           type="text" 
           value={treeArray} 
@@ -62,7 +62,7 @@ export const TreeInputPanel: React.FC<TreeInputPanelProps> = ({
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginLeft: 'auto', marginRight: customActions.length > 0 ? '8px' : '0' }}>
           {customInputs.map((input, idx) => (
             <div key={`input-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <label style={{ fontSize: '12px', color: '#858585' }}>{input.label}</label>
+              <label style={{ fontSize: '12px', color: 'var(--muted)' }}>{input.label}</label>
               <input 
                 type="text"
                 value={input.value}

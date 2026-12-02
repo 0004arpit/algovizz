@@ -1,122 +1,24 @@
 :root {
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --primary-dark: #4f46e5;
-  --secondary: #8b5cf6;
-  --secondary-light: #a78bfa;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-tertiary: #334155;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --border-color: rgba(71, 85, 105, 0.3);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
-  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: light;
+  --paper:#fff; --panel:#f8f9fa; --wash:#f3f4f6; --ink:#1f2328; --muted:#57606a; --line:#d0d7de;
+  --blue:#1a5fb4; --green:#1a7f37; --amber:#946500; --red:#cf222e; --cyan:#087e76;
+  --tint:color-mix(in srgb,var(--blue) 8%,var(--paper));
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --background:var(--paper); --surface:var(--panel); --sidebar:var(--panel); --primary:var(--blue);
+  --primary-strong:var(--blue); --primary-light:var(--blue); --primary-dark:var(--blue); --secondary:var(--cyan);
+  --secondary-light:var(--cyan); --text:var(--ink); --text-muted:var(--muted); --border:var(--line);
+  --success:var(--green); --warning:var(--amber); --danger:var(--red); --bg-primary:var(--paper);
+  --bg-secondary:var(--panel); --bg-tertiary:var(--wash); --text-primary:var(--ink); --text-secondary:var(--muted);
+  --border-color:var(--line); --radius-sm:3px; --radius-md:5px; --radius-lg:6px; --radius-xl:8px;
+  --transition:background-color .16s,color .16s,border-color .16s;
 }
-
-.light {
-  --primary: #6366f1;
-  --primary-light: #818cf8;
-  --primary-dark: #4f46e5;
-  --secondary: #8b5cf6;
-  --secondary-light: #a78bfa;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-color: rgba(148, 163, 184, 0.3);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1f35 50%, var(--bg-primary) 100%);
-  color: var(--text-primary);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.6;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-  line-height: 1.2;
-}
-
-p {
-  margin: 0;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-light);
-}
+:root[data-theme="dark"] {color-scheme:dark;--paper:#0d1117;--panel:#161b22;--wash:#21262d;--line:#38424e;--ink:#e6edf3;--muted:#a4afbc;--blue:#7ab5ff;--green:#62ce82;--amber:#e7b857;--cyan:#53c9c0;--red:#ff848d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer} button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+code,pre,kbd,samp,output,input[type=number]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,h4,p{margin:0} img{max-width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

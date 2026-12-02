@@ -77,78 +77,78 @@ export const DPInputPanel: React.FC<DPInputPanelProps> = ({
     <div className="dp-input-panel" style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
       {requiresArray && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <label style={{ fontSize: '12px', color: '#858585' }}>Array:</label>
+          <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Array:</label>
           <input
             type="text"
             value={inputArray}
             onChange={(e) => setInputArray(e.target.value)}
             disabled={disabled}
-            style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '150px' }}
+            style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '150px' }}
           />
         </div>
       )}
       
       {requiresString1 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <label style={{ fontSize: '12px', color: '#858585' }}>String 1:</label>
+          <label style={{ fontSize: '12px', color: 'var(--muted)' }}>String 1:</label>
           <input
             type="text"
             value={inputString1}
             onChange={(e) => setInputString1(e.target.value)}
             disabled={disabled}
-            style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '100px' }}
+            style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '100px' }}
           />
         </div>
       )}
 
       {requiresString2 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <label style={{ fontSize: '12px', color: '#858585' }}>String 2:</label>
+          <label style={{ fontSize: '12px', color: 'var(--muted)' }}>String 2:</label>
           <input
             type="text"
             value={inputString2}
             onChange={(e) => setInputString2(e.target.value)}
             disabled={disabled}
-            style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '100px' }}
+            style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '100px' }}
           />
         </div>
       )}
 
       {requiresTarget && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <label style={{ fontSize: '12px', color: '#858585' }}>Target/Capacity:</label>
+          <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Target/Capacity:</label>
           <input
             type="number"
             value={target}
             onChange={(e) => setTarget(Number(e.target.value))}
             disabled={disabled}
-            style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '60px' }}
+            style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '60px' }}
           />
         </div>
       )}
 
       {requiresRows && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <label style={{ fontSize: '12px', color: '#858585' }}>Rows (m):</label>
+          <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Rows (m):</label>
           <input
             type="number"
             value={rows}
             onChange={(e) => setRows(Number(e.target.value))}
             disabled={disabled}
-            style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '60px' }}
+            style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '60px' }}
           />
         </div>
       )}
 
       {requiresCols && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <label style={{ fontSize: '12px', color: '#858585' }}>Cols (n):</label>
+          <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Cols (n):</label>
           <input
             type="number"
             value={cols}
             onChange={(e) => setCols(Number(e.target.value))}
             disabled={disabled}
-            style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '60px' }}
+            style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '60px' }}
           />
         </div>
       )}
@@ -156,23 +156,23 @@ export const DPInputPanel: React.FC<DPInputPanelProps> = ({
       {requiresWeightsValues && (
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-            <label style={{ fontSize: '12px', color: '#858585' }}>Weights:</label>
+            <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Weights:</label>
             <input
               type="text"
               value={weights}
               onChange={(e) => setWeights(e.target.value)}
               disabled={disabled}
-              style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '100px' }}
+              style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '100px' }}
             />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-            <label style={{ fontSize: '12px', color: '#858585' }}>Values:</label>
+            <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Values:</label>
             <input
               type="text"
               value={values}
               onChange={(e) => setValues(e.target.value)}
               disabled={disabled}
-              style={{ padding: '4px 8px', background: '#1e1e1e', border: '1px solid #3c3c3c', color: '#fff', borderRadius: '4px', width: '100px' }}
+              style={{ padding: '4px 8px', background: 'var(--paper)', border: '1px solid var(--line)', color: '#fff', borderRadius: '4px', width: '100px' }}
             />
           </div>
         </>

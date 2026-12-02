@@ -1,3 +1,5 @@
+import RangeQueries from "./pages/RangeQueries";
+import RangeWorkspace from "./components/range/RangeWorkspace";
 import { Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import Home from "./pages/Home";
@@ -590,6 +592,8 @@ const App = () => (
 
 
 
+      <Route path="range-queries" element={<RangeQueries />} />
+      <Route path="range-queries/:slug/:tab?" element={<RangeWorkspace />} />
       <Route path="sorting" element={<Sorting />} />
       <Route path="graphs" element={<Graphs />} />
       <Route path="trees" element={<Trees />} />

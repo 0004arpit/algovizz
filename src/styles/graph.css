@@ -15,15 +15,15 @@
 }
 
 .lc-graph-node circle {
-  fill: #1e1e1e;
-  stroke: #3c3c3c;
+  fill: var(--paper);
+  stroke: var(--line);
   stroke-width: 2;
   transition: all 0.3s ease;
 }
 
 .lc-graph-node text {
-  fill: #d4d4d4;
-  font-family: Consolas, "Courier New", monospace;
+  fill: var(--ink);
+  font-family: var(--mono);
   font-size: 14px;
   text-anchor: middle;
   dominant-baseline: central;
@@ -31,96 +31,96 @@
 }
 
 .lc-graph-node.current circle {
-  stroke: #569cd6;
+  stroke: var(--blue);
   fill: rgba(86, 156, 214, 0.2);
-  filter: drop-shadow(0 0 8px rgba(86, 156, 214, 0.8));
+
 }
 
 .lc-graph-node.visited circle {
-  stroke: #4ec9b0;
+  stroke: var(--green);
   fill: rgba(78, 201, 176, 0.2);
-  filter: drop-shadow(0 0 8px rgba(78, 201, 176, 0.8));
+
 }
 
 .lc-graph-node.processing circle {
-  stroke: #dcdcaa;
+  stroke: var(--amber);
   fill: rgba(220, 220, 170, 0.2);
-  filter: drop-shadow(0 0 8px rgba(220, 220, 170, 0.8));
+
 }
 
 .lc-graph-node.completed circle {
-  stroke: #c586c0;
+  stroke: var(--blue);
   fill: rgba(197, 134, 192, 0.2);
-  filter: drop-shadow(0 0 8px rgba(197, 134, 192, 0.8));
+
 }
 
 .lc-graph-node.error circle {
-  stroke: #f14c4c;
+  stroke: var(--red);
   fill: rgba(241, 76, 76, 0.2);
-  filter: drop-shadow(0 0 8px rgba(241, 76, 76, 0.8));
+
 }
 
 .lc-graph-node.queued circle {
-  stroke: #dcdcaa;
+  stroke: var(--amber);
   fill: rgba(220, 220, 170, 0.2);
-  filter: drop-shadow(0 0 8px rgba(220, 220, 170, 0.8));
+
 }
 
 .lc-graph-node.backtracking circle {
-  stroke: #ce9178;
+  stroke: var(--amber);
   fill: rgba(206, 145, 120, 0.2);
-  filter: drop-shadow(0 0 8px rgba(206, 145, 120, 0.8));
+
 }
 
 .lc-graph-edge {
-  stroke: #3c3c3c;
+  stroke: var(--line);
   stroke-width: 2;
   transition: all 0.3s ease;
 }
 
 .lc-graph-edge.active {
-  stroke: #dcdcaa;
+  stroke: var(--amber);
   stroke-width: 3;
 }
 
 .lc-graph-edge.relaxed {
-  stroke: #4ec9b0;
+  stroke: var(--green);
   stroke-width: 3;
 }
 
 .lc-graph-edge.rejected {
-  stroke: #858585;
+  stroke: var(--muted);
   stroke-dasharray: 4;
 }
 
 .lc-graph-edge.mst {
-  stroke: #d7ba7d;
+  stroke: var(--amber);
   stroke-width: 3;
 }
 
 .lc-graph-edge.back {
-  stroke: #f14c4c;
+  stroke: var(--red);
   stroke-width: 3;
 }
 
 .lc-graph-edge.thread {
-  stroke: #c586c0;
+  stroke: var(--blue);
   stroke-width: 2;
   stroke-dasharray: 5, 5;
 }
 
 .lc-graph-edge-weight {
-  fill: #9cdcfe;
-  font-family: Consolas, "Courier New", monospace;
+  fill: var(--blue);
+  font-family: var(--mono);
   font-size: 12px;
   text-anchor: middle;
   dominant-baseline: central;
-  background: #1e1e1e;
+  background: var(--paper);
 }
 
 .lc-graph-extra-label {
-  fill: #ce9178;
-  font-family: Consolas, "Courier New", monospace;
+  fill: var(--amber);
+  font-family: var(--mono);
   font-size: 10px;
   text-anchor: middle;
 }
@@ -134,17 +134,17 @@
   background: rgba(30, 30, 30, 0.9);
   padding: 12px 24px;
   border-radius: 8px;
-  border: 1px solid #3c3c3c;
+  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+
   z-index: 10;
 }
 
 .lc-graph-ds-title {
-  color: #dcdcaa;
+  color: var(--amber);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -159,9 +159,9 @@
 .lc-graph-ds-element {
   width: 32px;
   height: 32px;
-  background: #252526;
-  border: 1px solid #4ec9b0;
-  color: #d4d4d4;
+  background: var(--panel);
+  border: 1px solid var(--green);
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,7 +170,7 @@
 }
 
 .lc-graph-ds-label {
-  color: #858585;
+  color: var(--muted);
   font-size: 12px;
   font-family: Consolas, monospace;
 }
@@ -181,7 +181,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  color: #f14c4c;
+  color: var(--red);
 }
 
 .lc-graph-error h2 {
@@ -190,6 +190,6 @@
 }
 
 .lc-graph-error p {
-  color: #858585;
+  color: var(--muted);
   font-size: 14px;
 }

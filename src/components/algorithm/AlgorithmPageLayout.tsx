@@ -1,42 +1,15 @@
-import React from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Outlet,useLocation } from "react-router-dom";
 import { AlgorithmModuleData } from "../../types/AlgorithmModule";
+import {lookupAlgorithm} from "../../data/allAlgorithms";
+import WorkspaceHeader from "./WorkspaceHeader";
 import "../../styles/algorithm-module.css";
 
-interface AlgorithmPageLayoutProps {
-  data: AlgorithmModuleData;
+export default function AlgorithmPageLayout({data}:{data:AlgorithmModuleData}) {
+  const {pathname}=useLocation();
+  const base="/"+pathname.split("/").filter(Boolean).slice(0,2).join("/");
+  const meta=lookupAlgorithm(base);
+  return <div className="algo-module-container">
+    <WorkspaceHeader base={base} title={data.title} category={data.category} time={meta?.time} space={meta?.space}/>
+    <div className="algo-module-content"><Outlet context={data}/></div>
+  </div>
 }
-
-const AlgorithmPageLayout: React.FC<AlgorithmPageLayoutProps> = ({ data }) => {
-  const location = useLocation();
-  const basePath = `/${data.category.toLowerCase().replace(/\s+/g, "-")}/${data.id}`;
-
-  return (
-    <div className="algo-module-container">
-      <div className="algo-module-header">
-        <nav className="algo-module-nav">
-          <NavLink to={`${basePath}/overview`} className={({ isActive }) => `algo-nav-link ${isActive || location.pathname === basePath ? 'active' : ''}`}>
-            Overview
-          </NavLink>
-          <NavLink to={`${basePath}/theory`} className={({ isActive }) => `algo-nav-link ${isActive ? 'active' : ''}`}>
-            Theory
-          </NavLink>
-          <NavLink to={`${basePath}/dry-run`} className={({ isActive }) => `algo-nav-link ${isActive ? 'active' : ''}`}>
-            Dry Run
-          </NavLink>
-          <NavLink to={`${basePath}/code`} className={({ isActive }) => `algo-nav-link ${isActive ? 'active' : ''}`}>
-            Code Explanation
-          </NavLink>
-          <NavLink to={`${basePath}/visualizer`} className={({ isActive }) => `algo-nav-link ${isActive ? 'active' : ''}`}>
-            Visualizer
-          </NavLink>
-        </nav>
-      </div>
-      <div className="algo-module-content">
-        <Outlet context={data} />
-      </div>
-    </div>
-  );
-};
-
-export default AlgorithmPageLayout;

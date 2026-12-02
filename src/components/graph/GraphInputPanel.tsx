@@ -36,7 +36,7 @@ export const GraphInputPanel: React.FC<GraphInputPanelProps> = ({
   return (
     <div className="lc-header-controls">
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <label style={{ fontSize: '12px', color: '#858585' }}>Nodes:</label>
+        <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Nodes:</label>
         <input 
           type="number" 
           value={nodes} 
@@ -47,7 +47,7 @@ export const GraphInputPanel: React.FC<GraphInputPanelProps> = ({
         />
       </div>
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <label style={{ fontSize: '12px', color: '#858585' }}>Edges:</label>
+        <label style={{ fontSize: '12px', color: 'var(--muted)' }}>Edges:</label>
         <input 
           type="number" 
           value={edges} 
@@ -59,10 +59,10 @@ export const GraphInputPanel: React.FC<GraphInputPanelProps> = ({
       </div>
 
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <label style={{ fontSize: '12px', color: '#ccc', display: 'flex', gap: '4px' }}>
+        <label style={{ fontSize: '12px', color: 'var(--muted)', display: 'flex', gap: '4px' }}>
           <input type="checkbox" checked={isDirected} onChange={e => setIsDirected(e.target.checked)} disabled={disabled} /> Directed
         </label>
-        <label style={{ fontSize: '12px', color: '#ccc', display: 'flex', gap: '4px' }}>
+        <label style={{ fontSize: '12px', color: 'var(--muted)', display: 'flex', gap: '4px' }}>
           <input type="checkbox" checked={isWeighted} onChange={e => setIsWeighted(e.target.checked)} disabled={disabled} /> Weighted
         </label>
       </div>

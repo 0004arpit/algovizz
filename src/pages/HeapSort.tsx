@@ -1,3 +1,4 @@
+import VisualizationControls from "../components/VisualizationControls";
 import React, { useState } from "react";
 import { useVisualizationPlayer } from "../hooks/useVisualizationPlayer";
 import type { AlgorithmState } from "../types/AlgorithmState";
@@ -488,10 +489,10 @@ const HeapSort = () => {
       
       const cell = (
         <div key={idx} className="lc-cell-wrapper" style={{ opacity: inHeap ? 1 : 0.4 }}>
-          {isRight && <div className="lc-pointer" style={getPointerStyle("#4ec9b0")}>r↓</div>}
-          {isLeft && <div className="lc-pointer" style={getPointerStyle("#569cd6")}>l↓</div>}
-          {isLargest && <div className="lc-pointer" style={getPointerStyle("#ce9178")}>L↓</div>}
-          {isHi && <div className="lc-pointer" style={getPointerStyle("#dcdcaa")}>i↓</div>}
+          {isRight && <div className="lc-pointer" style={getPointerStyle("var(--green)")}>r↓</div>}
+          {isLeft && <div className="lc-pointer" style={getPointerStyle("var(--blue)")}>l↓</div>}
+          {isLargest && <div className="lc-pointer" style={getPointerStyle("var(--amber)")}>L↓</div>}
+          {isHi && <div className="lc-pointer" style={getPointerStyle("var(--amber)")}>i↓</div>}
           
           <div className={`lc-cell ${bgClass} ${isRead ? 'read' : ''} ${isWrite ? 'write' : ''}`}>
             {arr[idx]}
@@ -530,13 +531,13 @@ const HeapSort = () => {
       {/* Left Panel - Code & Explanation */}
       <div className="lc-panel" style={{ width: `${leftWidth}%`, flexShrink: 0 }}>
         {/* Fixed Explanation Panel */}
-        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid #3c3c3c' }}>
+        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid var(--line)' }}>
           <div className="lc-explanation-title">Current Step: {state.title || '\u00A0'}</div>
           <div className="lc-explanation-text">
-            <div style={{ color: '#9cdcfe', marginBottom: '4px' }}>Expression:</div>
+            <div style={{ color: 'var(--blue)', marginBottom: '4px' }}>Expression:</div>
             <div style={{ paddingLeft: '8px', minHeight: '20px' }}>{stateData?.expression || '\u00A0'}</div>
-            <div style={{ color: '#9cdcfe', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
-            <div style={{ color: '#b5cea8', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
+            <div style={{ color: 'var(--blue)', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
+            <div style={{ color: 'var(--green)', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
           </div>
         </div>
 
@@ -575,7 +576,7 @@ const HeapSort = () => {
               
               <div className="lc-array-label" style={{ marginBottom: "16px" }}>INPUT ARRAY (ARR)</div>
               
-              <div style={{ color: '#9cdcfe', fontSize: '14px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '120px' }}>
+              <div style={{ color: 'var(--blue)', fontSize: '14px', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '120px' }}>
                 {stateData && stateData.heapSize !== null && stateData.heapSize > 0 
                   ? `ACTIVE HEAP (0 to ${stateData.heapSize - 1})` 
                   : "SORTED"}
@@ -588,42 +589,7 @@ const HeapSort = () => {
             </div>
           </div>
 
-          <div className="lc-playback-bar">
-            <div className="lc-timeline-container">
-              <span className="lc-step-text">Step {currentIndex + 1} / {total}</span>
-              <input
-                type="range"
-                className="lc-slider"
-                min={0}
-                max={total - 1}
-                value={currentIndex}
-                onChange={(e) => jumpToStep(Number(e.target.value))}
-              />
-            </div>
-            <div className="lc-controls-row">
-              <div className="lc-button-group">
-                <button className="lc-btn" onClick={() => jumpToStep(0)} disabled={currentIndex === 0}>⏮ First</button>
-                <button className="lc-btn" onClick={previous} disabled={currentIndex === 0}>◀ Prev</button>
-                <button className="lc-btn primary" onClick={isPlaying ? pause : play}>
-                  {isPlaying ? '⏸ Pause' : '▶ Play'}
-                </button>
-                <button className="lc-btn" onClick={next} disabled={currentIndex === total - 1}>Next ▶</button>
-                <button className="lc-btn" onClick={() => jumpToStep(total - 1)} disabled={currentIndex === total - 1}>Last ⏭</button>
-              </div>
-              <div className="lc-button-group">
-                <span className="lc-step-text">Speed:</span>
-                <select 
-                  className="lc-speed-select" 
-                  value={speed} 
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                >
-                  <option value={1500}>0.5x</option>
-                  <option value={900}>1.0x</option>
-                  <option value={400}>2.0x</option>
-                </select>
-              </div>
-            </div>
-          </div>
+          <VisualizationControls {...{ currentIndex, total, isPlaying, speed, play, pause, next, previous, jumpToStep, setSpeed }} />
         </div>
       </div>
 

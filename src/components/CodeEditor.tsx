@@ -63,7 +63,7 @@ const CodeEditor = ({ onClose }: CodeEditorProps) => {
         <Editor
           height="100%"
           language={language}
-          theme="vs-dark"
+          theme={document.documentElement.dataset.theme === "dark" ? "vs-dark" : "vs"}
           value={code}
           onChange={(value) => setCode(value || "")}
           options={{
@@ -77,8 +77,8 @@ const CodeEditor = ({ onClose }: CodeEditorProps) => {
         />
       </div>
       {output && (
-        <div style={{ height: '150px', backgroundColor: '#1e1e1e', borderTop: '1px solid #333', padding: '10px', color: '#ccc', fontFamily: 'monospace', overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
-          <div style={{ color: '#858585', fontSize: '0.8rem', marginBottom: '4px', textTransform: 'uppercase' }}>Output</div>
+        <div style={{ height: '150px', backgroundColor: 'var(--paper)', borderTop: '1px solid var(--line)', padding: '10px', color: 'var(--muted)', fontFamily: 'monospace', overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
+          <div style={{ color: 'var(--muted)', fontSize: '0.8rem', marginBottom: '4px', textTransform: 'uppercase' }}>Output</div>
           {output}
         </div>
       )}

@@ -94,7 +94,7 @@ export const useVisualizationPlayer = <T = unknown>(
   };
 
   const setSpeed = (value: number) => {
-    setSpeedState(clamp(value, 100, 2000));
+    setSpeedState(clamp(value, 300, 3600));
   };
 
   return {

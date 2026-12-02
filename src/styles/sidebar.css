@@ -73,7 +73,7 @@
 }
 
 .sidebar-link.active {
-  background: rgba(99, 102, 241, 0.1);
+  background: color-mix(in srgb,var(--blue) 10%,transparent);
   color: var(--primary);
   font-weight: 600;
 }

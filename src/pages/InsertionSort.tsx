@@ -1,3 +1,4 @@
+import VisualizationControls from "../components/VisualizationControls";
 import React, { useState, useEffect, useRef } from "react";
 import { useVisualizationPlayer } from "../hooks/useVisualizationPlayer";
 import type { AlgorithmState } from "../types/AlgorithmState";
@@ -336,7 +337,7 @@ const InsertionSort = () => {
     if (codePanelRef.current) {
       const activeLine = codePanelRef.current.querySelector('.lc-code-line.active');
       if (activeLine) {
-        activeLine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (activeLine instanceof HTMLElement) codePanelRef.current.scrollTop += activeLine.getBoundingClientRect().top - codePanelRef.current.getBoundingClientRect().top - codePanelRef.current.clientHeight / 2;
       }
     }
   }, [stateData?.currentLine]);
@@ -345,7 +346,7 @@ const InsertionSort = () => {
     if (timelinePanelRef.current) {
       const activeTimeline = timelinePanelRef.current.querySelector('.lc-timeline-item.active');
       if (activeTimeline) {
-        activeTimeline.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (activeTimeline instanceof HTMLElement) timelinePanelRef.current.scrollTop += activeTimeline.getBoundingClientRect().top - timelinePanelRef.current.getBoundingClientRect().top - timelinePanelRef.current.clientHeight / 2;
       }
     }
   }, [stateData?.currentTimelineIndex]);
@@ -355,13 +356,13 @@ const InsertionSort = () => {
       {/* Left Panel - Code & Explanation */}
       <div className="lc-panel" style={{ width: `${leftWidth}%`, flexShrink: 0 }}>
         {/* Fixed Explanation Panel */}
-        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid #3c3c3c' }}>
+        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid var(--line)' }}>
           <div className="lc-explanation-title">Current Step: {state.title || '\u00A0'}</div>
           <div className="lc-explanation-text">
-            <div style={{ color: '#9cdcfe', marginBottom: '4px' }}>Expression:</div>
+            <div style={{ color: 'var(--blue)', marginBottom: '4px' }}>Expression:</div>
             <div style={{ paddingLeft: '8px', minHeight: '20px' }}>{stateData?.expression || '\u00A0'}</div>
-            <div style={{ color: '#9cdcfe', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
-            <div style={{ color: '#b5cea8', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
+            <div style={{ color: 'var(--blue)', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
+            <div style={{ color: 'var(--green)', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
           </div>
         </div>
 
@@ -414,7 +415,7 @@ const InsertionSort = () => {
                     return (
                       <div key={idx} className="lc-cell-wrapper">
                         {isI && <div className="lc-pointer">i↓</div>}
-                        {isJ && <div className="lc-pointer" style={{color: "#ce9178", marginTop: isI ? "-20px" : "0"}}>j↓</div>}
+                        {isJ && <div className="lc-pointer" style={{color: "var(--amber)", marginTop: isI ? "-20px" : "0"}}>j↓</div>}
                         <div className={`lc-cell ${isRead ? 'read' : ''} ${isWrite ? 'write' : ''} ${isSorted ? 'processed' : ''}`}>
                           {val}
                         </div>
@@ -428,10 +429,10 @@ const InsertionSort = () => {
               {/* Extra visual element for 'key' currently held in hand */}
               {stateData?.key !== null && stateData !== undefined && (
                 <div className="lc-array-group" style={{marginTop: "20px"}}>
-                  <div className="lc-array-label" style={{ marginBottom: "12px", color: "#dcdcaa" }}>Current Key</div>
+                  <div className="lc-array-label" style={{ marginBottom: "12px", color: "var(--amber)" }}>Current Key</div>
                   <div className="lc-array-cells">
                     <div className="lc-cell-wrapper">
-                      <div className="lc-cell read" style={{ borderColor: "#dcdcaa", background: "rgba(220, 220, 170, 0.2)" }}>
+                      <div className="lc-cell read" style={{ borderColor: "var(--amber)", background: "rgba(220, 220, 170, 0.2)" }}>
                         {stateData.key}
                       </div>
                     </div>
@@ -442,42 +443,7 @@ const InsertionSort = () => {
             </div>
           </div>
 
-          <div className="lc-playback-bar">
-            <div className="lc-timeline-container">
-              <span className="lc-step-text">Step {currentIndex + 1} / {total}</span>
-              <input
-                type="range"
-                className="lc-slider"
-                min={0}
-                max={total - 1}
-                value={currentIndex}
-                onChange={(e) => jumpToStep(Number(e.target.value))}
-              />
-            </div>
-            <div className="lc-controls-row">
-              <div className="lc-button-group">
-                <button className="lc-btn" onClick={() => jumpToStep(0)} disabled={currentIndex === 0}>⏮ First</button>
-                <button className="lc-btn" onClick={previous} disabled={currentIndex === 0}>◀ Prev</button>
-                <button className="lc-btn primary" onClick={isPlaying ? pause : play}>
-                  {isPlaying ? '⏸ Pause' : '▶ Play'}
-                </button>
-                <button className="lc-btn" onClick={next} disabled={currentIndex === total - 1}>Next ▶</button>
-                <button className="lc-btn" onClick={() => jumpToStep(total - 1)} disabled={currentIndex === total - 1}>Last ⏭</button>
-              </div>
-              <div className="lc-button-group">
-                <span className="lc-step-text">Speed:</span>
-                <select 
-                  className="lc-speed-select" 
-                  value={speed} 
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                >
-                  <option value={1500}>0.5x</option>
-                  <option value={900}>1.0x</option>
-                  <option value={400}>2.0x</option>
-                </select>
-              </div>
-            </div>
-          </div>
+          <VisualizationControls {...{ currentIndex, total, isPlaying, speed, play, pause, next, previous, jumpToStep, setSpeed }} />
         </div>
       </div>
 

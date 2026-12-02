@@ -3,6 +3,7 @@ import "../styles/sidebar.css";
 
 const links = [
   { to: "/", label: "Home", icon: "🏠" },
+  { to: "/range-queries", label: "Range Queries", icon: "Σ" },
   { to: "/arrays", label: "Arrays", icon: "🧩" },
   { to: "/sorting", label: "Sorting", icon: "🔃" },
   { to: "/graphs", label: "Graphs", icon: "🌐" },

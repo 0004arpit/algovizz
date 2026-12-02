@@ -9,7 +9,7 @@ const AlgorithmDryRun: React.FC = () => {
   return (
     <div className="algo-section-container">
       <h2>Dry Run</h2>
-      <p style={{ color: "#858585", marginBottom: "20px" }}>Let's manually trace the algorithm with a sample input.</p>
+      <p style={{ color: "var(--muted)", marginBottom: "20px" }}>Let's manually trace the algorithm with a sample input.</p>
 
       <div className="dry-run-timeline">
         {dryRun.map((step) => (

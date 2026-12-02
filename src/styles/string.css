@@ -10,7 +10,7 @@
 
 .string-viz-title {
   font-size: 0.9rem;
-  color: #ccc;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -36,9 +36,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #252526;
-  border: 1px solid #3c3c3c;
-  color: #d4d4d4;
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
   font-size: 1.2rem;
   font-family: 'Consolas', monospace;
   position: relative;
@@ -50,37 +50,37 @@
   position: absolute;
   bottom: -20px;
   font-size: 0.75rem;
-  color: #858585;
+  color: var(--muted);
 }
 
 .string-viz-label-top {
   font-size: 0.75rem;
-  color: #858585;
+  color: var(--muted);
   margin-bottom: 4px;
 }
 
 /* Character States */
 .string-viz-cell.active {
-  background-color: #007acc;
-  border-color: #007acc;
+  background-color: var(--blue);
+  border-color: var(--blue);
   color: white;
 }
 
 .string-viz-cell.match {
   background-color: #1e4620;
-  border-color: #4CAF50;
-  color: #4CAF50;
+  border-color: var(--green);
+  color: var(--green);
 }
 
 .string-viz-cell.mismatch {
   background-color: #4a1919;
-  border-color: #f44336;
-  color: #f44336;
+  border-color: var(--red);
+  color: var(--red);
 }
 
 .string-viz-cell.processed {
-  background-color: #2d2d2d;
-  color: #888;
+  background-color: var(--panel);
+  color: var(--muted);
 }
 
 .string-viz-cell.inactive {
@@ -90,19 +90,19 @@
 /* Aux Array styles */
 .string-viz-cell.aux {
   font-size: 1rem;
-  background-color: #1e1e1e;
+  background-color: var(--paper);
   border-style: dashed;
 }
 
 .string-viz-cell.aux.active {
-  background-color: #007acc;
+  background-color: var(--blue);
   border-style: solid;
   color: white;
 }
 
 .string-viz-cell.aux.compare {
-  background-color: #9cdcfe;
-  color: #1e1e1e;
+  background-color: var(--blue);
+  color: var(--paper);
   border-style: solid;
 }
 
@@ -111,7 +111,7 @@
   position: absolute;
   top: -35px;
   font-size: 0.75rem;
-  color: #ff9800;
+  color: var(--amber);
   font-weight: bold;
   text-align: center;
   white-space: nowrap;
@@ -129,26 +129,26 @@
   justify-content: center;
   gap: 20px;
   padding: 15px;
-  background-color: #1e1e1e;
-  border: 1px solid #3c3c3c;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 6px;
   margin-bottom: 20px;
 }
 
 .hash-box {
   font-size: 1rem;
-  color: #d4d4d4;
+  color: var(--ink);
 }
 
 .hash-box span {
   font-family: 'Consolas', monospace;
-  color: #4CAF50;
+  color: var(--green);
   font-weight: bold;
   padding-left: 8px;
 }
 
 .hash-window {
   font-size: 1rem;
-  color: #9cdcfe;
+  color: var(--blue);
   font-weight: bold;
 }

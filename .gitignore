@@ -8,3 +8,5 @@ server/temp/
 *.log
 .DS_Store
 Thumbs.db
+
+.local_logs/

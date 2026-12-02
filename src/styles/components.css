@@ -14,14 +14,14 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  background: var(--tint);
   color: #fff;
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+
 }
 
 .btn-primary:active {
@@ -35,7 +35,7 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(99, 102, 241, 0.1);
+  background: color-mix(in srgb,var(--blue) 10%,transparent);
   border-color: var(--primary);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .btn-success:hover {
-  background: #059669;
+  background: var(--green);
   transform: translateY(-2px);
 }
 
@@ -55,7 +55,7 @@
 }
 
 .btn-warning:hover {
-  background: #d97706;
+  background: var(--amber);
   transform: translateY(-2px);
 }
 
@@ -76,16 +76,16 @@
 }
 
 .card {
-  background: rgba(30, 41, 59, 0.5);
+  background: var(--panel);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 24px;
-  box-shadow: var(--shadow-lg);
+
 }
 
 .card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 20px 35px rgba(99, 102, 241, 0.1);
+  border-color: color-mix(in srgb,var(--blue) 30%,transparent);
+
 }
 
 .card-title {
@@ -111,7 +111,7 @@
 }
 
 .badge-primary {
-  background: rgba(99, 102, 241, 0.2);
+  background: color-mix(in srgb,var(--blue) 20%,transparent);
   color: var(--primary-light);
 }
 
@@ -274,7 +274,7 @@
   background: var(--bg-secondary);
   border: 2px solid var(--bg-tertiary);
   border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   text-decoration: none;
   min-height: 160px;
@@ -283,7 +283,7 @@
 .algo-card:hover {
   transform: translateY(-4px);
   border-color: var(--primary);
-  background: #253347;
+  background: var(--panel);
 }
 
 .algo-card-content {
@@ -302,7 +302,7 @@
   font-weight: 700;
   display: inline-block;
   align-self: flex-start;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+
 }
 
 .algo-complexity-tags {
@@ -321,7 +321,7 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.9rem;
-  font-family: Consolas, "Courier New", monospace;
+  font-family: var(--mono);
   color: var(--text-primary);
 }
 

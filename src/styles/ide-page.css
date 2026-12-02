@@ -5,7 +5,7 @@
   flex-direction: column;
   height: 100vh;
   width: 100vw;
-  background-color: #1e1e1e; /* VS Code dark bg */
+  background-color: var(--paper); /* VS Code dark bg */
   color: #fff;
   overflow: hidden;
 }
@@ -17,8 +17,8 @@
   align-items: center;
   padding: 0 16px;
   height: 50px;
-  background-color: #252526;
-  border-bottom: 1px solid #333;
+  background-color: var(--panel);
+  border-bottom: 1px solid var(--line);
 }
 
 .ide-nav-left {
@@ -34,12 +34,12 @@
 }
 
 .ide-divider {
-  color: #555;
+  color: var(--line);
 }
 
 .ide-title {
   font-weight: 600;
-  color: #ccc;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
@@ -49,7 +49,7 @@
   gap: 8px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #eee;
+  color: var(--ink);
   padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
@@ -76,21 +76,21 @@
 }
 
 .ide-run-btn {
-  background-color: #3c3c3c;
+  background-color: var(--line);
   color: #fff;
 }
 
 .ide-run-btn:hover {
-  background-color: #4a4a4a;
+  background-color: var(--wash);
 }
 
 .ide-submit-btn {
-  background-color: #2ea043;
+  background-color: var(--green);
   color: #fff;
 }
 
 .ide-submit-btn:hover {
-  background-color: #3fb950;
+  background-color: var(--green);
 }
 
 /* Main Split Layout */
@@ -107,8 +107,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #1e1e1e;
-  border-left: 1px solid #333;
+  background-color: var(--paper);
+  border-left: 1px solid var(--line);
   border-right: none;
   min-width: 300px;
 }
@@ -118,7 +118,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #1e1e1e;
+  background-color: var(--paper);
   min-width: 300px;
 }
 
@@ -127,7 +127,7 @@
   display: flex;
   align-items: center;
   height: 40px;
-  background-color: #2d2d2d;
+  background-color: var(--panel);
   padding: 0 12px;
   gap: 4px;
 }
@@ -139,7 +139,7 @@
 .ide-tab-btn {
   background: transparent;
   border: none;
-  color: #858585;
+  color: var(--muted);
   padding: 6px 12px;
   font-size: 0.85rem;
   cursor: pointer;
@@ -148,18 +148,18 @@
 
 .ide-tab-btn.active {
   color: #fff;
-  background: #3c3c3c;
+  background: var(--line);
 }
 
 .ide-tab-btn:hover:not(.active) {
-  color: #ccc;
+  color: var(--muted);
   background: rgba(255, 255, 255, 0.05);
 }
 
 .ide-lang-select {
-  background: #3c3c3c;
+  background: var(--line);
   color: #fff;
-  border: 1px solid #555;
+  border: 1px solid var(--line);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 0.85rem;
@@ -186,7 +186,7 @@
 }
 
 .problem-description p {
-  color: #ccc;
+  color: var(--muted);
   line-height: 1.6;
   font-size: 0.95rem;
   margin-bottom: 12px;
@@ -197,7 +197,7 @@
   padding: 2px 4px;
   border-radius: 4px;
   font-family: Consolas, monospace;
-  color: #dcdcaa;
+  color: var(--amber);
 }
 
 /* Test Cases */
@@ -207,20 +207,20 @@
 }
 
 .testcase-card {
-  background: #252526;
-  border: 1px solid #333;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 6px;
   margin-bottom: 16px;
   overflow: hidden;
 }
 
 .tc-header {
-  background: #2d2d2d;
+  background: var(--panel);
   padding: 8px 12px;
   font-size: 0.85rem;
   font-weight: 600;
-  border-bottom: 1px solid #333;
-  color: #aaa;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
 }
 
 .tc-body {
@@ -229,18 +229,18 @@
 
 .tc-label {
   font-size: 0.8rem;
-  color: #858585;
+  color: var(--muted);
   margin-bottom: 4px;
   text-transform: uppercase;
 }
 
 .tc-value {
   font-family: Consolas, monospace;
-  background: #1e1e1e;
+  background: var(--paper);
   padding: 8px;
   border-radius: 4px;
   font-size: 0.9rem;
-  color: #cecece;
+  color: var(--ink);
   margin-bottom: 12px;
   white-space: pre-wrap;
   word-break: break-all;
@@ -257,9 +257,9 @@
   right: -400px;
   width: 400px;
   height: 100vh;
-  background-color: #252526;
+  background-color: var(--panel);
   z-index: 2000;
-  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+
   transition: right 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -274,7 +274,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--line);
 }
 
 .drawer-header h2 {
@@ -286,7 +286,7 @@
 .close-drawer-btn {
   background: transparent;
   border: none;
-  color: #858585;
+  color: var(--muted);
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -310,9 +310,9 @@
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #858585;
+  color: var(--muted);
   padding-bottom: 8px;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--line);
 }
 
 .drawer-algo-list {
@@ -329,7 +329,7 @@
   text-align: left;
   background: transparent;
   border: none;
-  color: #ccc;
+  color: var(--muted);
   padding: 8px 12px;
   border-radius: 4px;
   cursor: pointer;
@@ -342,8 +342,8 @@
 }
 
 .drawer-algo-btn.active {
-  background: rgba(99, 102, 241, 0.2);
-  color: #818cf8;
+  background: color-mix(in srgb,var(--blue) 20%,transparent);
+  color: var(--blue);
 }
 
 /* Overlay for drawer */
@@ -367,18 +367,18 @@
 
 .status-badge.passed {
   background: rgba(46, 160, 67, 0.2);
-  color: #3fb950;
+  color: var(--green);
   border: 1px solid rgba(46, 160, 67, 0.5);
 }
 
 .status-badge.failed {
   background: rgba(248, 81, 73, 0.2);
-  color: #f85149;
+  color: var(--red);
   border: 1px solid rgba(248, 81, 73, 0.5);
 }
 
 .tc-value.error {
-  color: #f85149;
+  color: var(--red);
   white-space: pre-wrap;
 }
 

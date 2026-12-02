@@ -1,87 +1,30 @@
-type VisualizationControlsProps = {
-  isPlaying: boolean;
-  currentStep: number;
-  totalSteps: number;
-  onPlay: () => void;
-  onPause: () => void;
-  onNext: () => void;
-  onPrevious: () => void;
-  onReset: () => void;
-  onJumpToStep: (index: number) => void;
-  speed: number;
-  onSpeedChange: (value: number) => void;
+import { useEffect } from "react";
+
+type Controls = {
+  currentIndex:number; total:number; isPlaying:boolean; speed:number;
+  play:()=>void; pause:()=>void; previous:()=>void; next:()=>void;
+  jumpToStep:(index:number)=>void; setSpeed:(delay:number)=>void;
 };
-
-const VisualizationControls = ({
-  isPlaying,
-  currentStep,
-  totalSteps,
-  onPlay,
-  onPause,
-  onNext,
-  onPrevious,
-  onReset,
-  onJumpToStep,
-  speed,
-  onSpeedChange,
-}: VisualizationControlsProps) => (
-  <div className="visualization-controls">
-    <div className="step-indicator">
-      <span className="step-label">Step</span>
-      <span className="step-number">{currentStep + 1}</span>
-      <span className="step-separator">/</span>
-      <span className="step-total">{totalSteps}</span>
-    </div>
-
-    <div className="control-buttons">
-      <button type="button" onClick={onPlay} disabled={isPlaying}>
-        ▶ Play
-      </button>
-      <button type="button" onClick={onPause} disabled={!isPlaying}>
-        ⏸ Pause
-      </button>
-      <button type="button" onClick={onPrevious} disabled={currentStep === 0}>
-        ⬅ Previous
-      </button>
-      <button type="button" onClick={onNext} disabled={currentStep === totalSteps - 1}>
-        Next ➡
-      </button>
-      <button type="button" onClick={onReset}>
-        ⟲ Reset
-      </button>
-    </div>
-
-    <div className="speed-control">
-      <label htmlFor="speedRange">Speed:</label>
-      <input
-        id="speedRange"
-        type="range"
-        min={100}
-        max={2000}
-        step={100}
-        value={speed}
-        onChange={(event) => onSpeedChange(Number(event.target.value))}
-      />
-      <span className="speed-value">{speed}ms</span>
-    </div>
-
-    <div className="step-jumper">
-      <label htmlFor="stepInput">Jump to step:</label>
-      <input
-        id="stepInput"
-        type="number"
-        min={1}
-        max={totalSteps}
-        value={currentStep + 1}
-        onChange={(event) => {
-          const value = Number(event.target.value) - 1;
-          if (value >= 0 && value < totalSteps) {
-            onJumpToStep(value);
-          }
-        }}
-      />
-    </div>
-  </div>
-);
-
-export default VisualizationControls;
+export default function VisualizationControls(p:Controls) {
+  const {play,pause,previous,next,isPlaying,total}=p;
+  useEffect(()=>{
+    function shortcut(e:KeyboardEvent) {
+      if (!total || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+        (e.target instanceof Element && e.target.closest("input,textarea,select,[contenteditable=true],button,a,summary"))) return;
+      if (!["ArrowLeft","ArrowRight"," "].includes(e.key)) return;
+      e.preventDefault();
+      if(e.key==="ArrowLeft") previous(); else if(e.key==="ArrowRight") next(); else if(isPlaying) pause(); else play();
+    }
+    window.addEventListener("keydown",shortcut);
+    return ()=>window.removeEventListener("keydown",shortcut);
+  },[total,play,pause,previous,next,isPlaying]);
+  const rate=Math.round(900/p.speed*100)/100;
+  return <section className="trace-controls" aria-label="Playback controls">
+    <label className="trace-seek"><span>Step {total?p.currentIndex+1:0} / {total}</span><input aria-label="Timeline" type="range" min="0" max={Math.max(0,total-1)} value={p.currentIndex} onChange={e=>{pause();p.jumpToStep(+e.target.value)}}/></label>
+    <div className="trace-buttons"><button aria-label="Reset" onClick={()=>{pause();p.jumpToStep(0)}}>↺</button>
+    <button aria-label="Step back" disabled={!p.currentIndex} onClick={previous}>←</button>
+    <button className="play" disabled={total<2} onClick={isPlaying?pause:play}>{isPlaying?"Pause":"Play"}</button>
+    <button aria-label="Step forward" disabled={p.currentIndex>=total-1} onClick={next}>→</button>
+    <label>Speed <input aria-label="Speed" type="range" min=".25" max="3" step=".25" value={rate} onChange={e=>p.setSpeed(900/+e.target.value)}/><output>{rate}×</output></label></div>
+  </section>
+}

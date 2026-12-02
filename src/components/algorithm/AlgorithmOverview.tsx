@@ -42,7 +42,7 @@ const AlgorithmOverview: React.FC = () => {
       <div className="algo-card">
         <h3>When to use?</h3>
         <p>{overview.whenToUse}</p>
-        <h4 style={{ marginTop: '16px', color: '#9cdcfe' }}>Real-World Applications</h4>
+        <h4 style={{ marginTop: '16px', color: 'var(--blue)' }}>Real-World Applications</h4>
         <ul>
           {overview.realWorldApplications.map((app, idx) => (
             <li key={idx}>{app}</li>

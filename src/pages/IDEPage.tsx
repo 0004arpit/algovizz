@@ -125,7 +125,7 @@ const IDEPage = () => {
                 <h3>Test Cases</h3>
                 
                 {isSubmitted && executionResults && executionResults.length > 0 && executionResults.every(r => r.passed) && (
-                  <div className="success-banner" style={{ background: '#22c55e22', color: '#4ade80', padding: '12px', borderRadius: '8px', marginBottom: '16px', border: '1px solid #22c55e' }}>
+                  <div className="success-banner" style={{ background: '#22c55e22', color: 'var(--green)', padding: '12px', borderRadius: '8px', marginBottom: '16px', border: '1px solid var(--green)' }}>
                     <strong>Success!</strong> {executionResults.length}/{executionResults.length} Test Cases Passed!
                   </div>
                 )}
@@ -144,7 +144,7 @@ const IDEPage = () => {
                       </div>
                       <div className="tc-body">
                         {tc.isHidden ? (
-                          <div className="tc-value" style={{ color: '#888', fontStyle: 'italic' }}>Hidden Test Case</div>
+                          <div className="tc-value" style={{ color: 'var(--muted)', fontStyle: 'italic' }}>Hidden Test Case</div>
                         ) : (
                           <>
                             <div className="tc-label">Input:</div>
@@ -190,7 +190,7 @@ const IDEPage = () => {
             <Editor
               height="100%"
               language={language}
-              theme="vs-dark"
+              theme={document.documentElement.dataset.theme === "dark" ? "vs-dark" : "vs"}
               value={code}
               onChange={(val) => setCode(val || "")}
               options={{

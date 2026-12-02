@@ -1,3 +1,4 @@
+import VisualizationControls from "../VisualizationControls";
 import React, { useRef, useState, useEffect } from 'react';
 import { VisualizationPlayerResult } from '../../hooks/useVisualizationPlayer';
 import { StringVisualState } from './StringTypes';
@@ -89,7 +90,7 @@ export const StringAlgorithmLayout: React.FC<StringAlgorithmLayoutProps> = ({
     if (codePanelRef.current) {
       const activeLine = codePanelRef.current.querySelector('.lc-code-line.active');
       if (activeLine) {
-        activeLine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (activeLine instanceof HTMLElement) codePanelRef.current.scrollTop += activeLine.getBoundingClientRect().top - codePanelRef.current.getBoundingClientRect().top - codePanelRef.current.clientHeight / 2;
       }
     }
   }, [stateData?.currentLine]);
@@ -98,7 +99,7 @@ export const StringAlgorithmLayout: React.FC<StringAlgorithmLayoutProps> = ({
     if (timelinePanelRef.current) {
       const activeTimeline = timelinePanelRef.current.querySelector('.lc-timeline-item.active');
       if (activeTimeline) {
-        activeTimeline.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (activeTimeline instanceof HTMLElement) timelinePanelRef.current.scrollTop += activeTimeline.getBoundingClientRect().top - timelinePanelRef.current.getBoundingClientRect().top - timelinePanelRef.current.clientHeight / 2;
       }
     }
   }, [stateData?.currentTimelineIndex]);
@@ -131,13 +132,13 @@ export const StringAlgorithmLayout: React.FC<StringAlgorithmLayoutProps> = ({
   return (
     <>
       <div className="lc-panel" style={{ width: `${leftWidth}%`, flexShrink: 0 }}>
-        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid #3c3c3c' }}>
+        <div className="lc-explanation-panel" style={{ minHeight: '180px', borderTop: 'none', borderBottom: '1px solid var(--line)' }}>
           <div className="lc-explanation-title">Current Step: {state?.title || '\u00A0'}</div>
           <div className="lc-explanation-text">
-            <div style={{ color: '#9cdcfe', marginBottom: '4px' }}>Expression:</div>
+            <div style={{ color: 'var(--blue)', marginBottom: '4px' }}>Expression:</div>
             <div style={{ paddingLeft: '8px', minHeight: '20px' }}>{stateData?.expression || '\u00A0'}</div>
-            <div style={{ color: '#9cdcfe', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
-            <div style={{ color: '#b5cea8', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
+            <div style={{ color: 'var(--blue)', marginTop: '12px', marginBottom: '4px' }}>Calculation:</div>
+            <div style={{ color: 'var(--green)', paddingLeft: '8px', minHeight: '20px' }}>{stateData?.calculation || '\u00A0'}</div>
           </div>
         </div>
 
@@ -220,55 +221,20 @@ export const StringAlgorithmLayout: React.FC<StringAlgorithmLayoutProps> = ({
 
                 {/* 6. Graph Data (Trie / Huffman) */}
                 {stateData.graphData && stateData.graphData.nodes.length > 0 && (
-                   <div style={{ height: '300px', width: '100%', position: 'relative', border: '1px solid #3c3c3c', marginTop: '20px' }}>
+                   <div style={{ height: '300px', width: '100%', position: 'relative', border: '1px solid var(--line)', marginTop: '20px' }}>
                      <GraphRenderer nodes={stateData.graphData.nodes} edges={stateData.graphData.edges} />
                    </div>
                 )}
 
               </div>
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#858585' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--muted)' }}>
                 <p>Click "Generate" to visualize</p>
               </div>
             )}
           </div>
 
-          <div className="lc-playback-bar">
-            <div className="lc-timeline-container">
-              <span className="lc-step-text">Step {currentIndex + 1} / {total}</span>
-              <input
-                type="range"
-                className="lc-slider"
-                min={0}
-                max={total > 0 ? total - 1 : 0}
-                value={currentIndex}
-                onChange={(e) => jumpToStep(Number(e.target.value))}
-              />
-            </div>
-            <div className="lc-controls-row">
-              <div className="lc-button-group">
-                <button className="lc-btn" onClick={() => jumpToStep(0)} disabled={currentIndex === 0}>⏮ First</button>
-                <button className="lc-btn" onClick={previous} disabled={currentIndex === 0}>◀ Prev</button>
-                <button className="lc-btn primary" onClick={isPlaying ? pause : play}>
-                  {isPlaying ? '⏸ Pause' : '▶ Play'}
-                </button>
-                <button className="lc-btn" onClick={next} disabled={currentIndex === total - 1}>Next ▶</button>
-                <button className="lc-btn" onClick={() => jumpToStep(total - 1)} disabled={currentIndex === total - 1}>Last ⏭</button>
-              </div>
-              <div className="lc-button-group">
-                <span className="lc-step-text">Speed:</span>
-                <select
-                  className="lc-speed-select"
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                >
-                  <option value={1500}>0.5x</option>
-                  <option value={900}>1.0x</option>
-                  <option value={400}>2.0x</option>
-                </select>
-              </div>
-            </div>
-          </div>
+          <VisualizationControls {...{ currentIndex, total, isPlaying, speed, play, pause, next, previous, jumpToStep, setSpeed }} />
         </div>
       </div>
 

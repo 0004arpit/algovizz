@@ -16,7 +16,7 @@ const AlgorithmCodeExplanation: React.FC = () => {
   return (
     <div className="algo-section-container code-explanation-container">
       <h2>Code Explanation</h2>
-      <p style={{ color: "#858585", marginBottom: "20px" }}>Click on a line of code to see detailed explanation.</p>
+      <p style={{ color: "var(--muted)", marginBottom: "20px" }}>Click on a line of code to see detailed explanation.</p>
 
       <div className="code-split-view">
         <div className="code-pane">
